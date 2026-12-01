@@ -129,11 +129,11 @@ export function CompanionPage() {
     [refresh],
   );
 
-  useEffect(() => {
-    void ipc.chatPresence().catch(() => {});
-    const timer = window.setInterval(() => void ipc.chatPresence().catch(() => {}), PRESENCE_MS);
-    return () => window.clearInterval(timer);
-  }, []);
+  useEffect(
+    () =>
+      startVisiblePolling(() => ipc.chatPresence().catch(() => {}), PRESENCE_MS, frameVisibility),
+    [],
+  );
 
   useEffect(() => {
     const timer = window.setTimeout(() => void refresh(query).catch(loadFailed), 180);
