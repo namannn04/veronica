@@ -4,12 +4,14 @@ import {
   Blocks,
   CalendarDays,
   ClipboardList,
+  Contrast,
   Cpu,
   Database,
   Folder,
   Gauge,
   House,
   Info,
+  Keyboard,
   type LucideIcon,
   type LucideProps,
   Music2,
@@ -92,6 +94,8 @@ const NAMED_ICONS: Record<string, (props: LucideProps) => ReactNode> = {
   smile: EmojiIcon,
   folder: ShelfIcon,
   "trash-2": CleanerIcon,
+  contrast: icon(Contrast),
+  keyboard: icon(Keyboard),
   wrench: MaintenanceIcon,
 };
 

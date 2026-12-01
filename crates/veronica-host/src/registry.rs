@@ -6,7 +6,9 @@ use serde::{Deserialize, Serialize};
 use veronica_core::extensions::ENTRIES;
 use veronica_core::fsutil::write_atomic;
 use veronica_core::settings::Settings;
-use veronica_protocol::PackageVersion;
+use veronica_protocol::{Manifest, PackageVersion};
+
+use crate::layout::Layout;
 
 pub const REGISTRY_SCHEMA: u32 = 1;
 
@@ -104,6 +106,20 @@ impl Registry {
 
 pub fn view(installed: &Path, settings: &Settings) -> Result<Registry> {
     Ok(Registry::load(installed)?.with_builtins(settings))
+}
+
+pub fn tool_wants(layout: &Layout) -> Result<BTreeMap<String, Vec<String>>> {
+    let registry = Registry::load(&layout.installed_file())?;
+    Ok(registry
+        .extensions
+        .into_keys()
+        .filter_map(|id| {
+            let raw =
+                std::fs::read_to_string(layout.current_link(&id).join("manifest.json")).ok()?;
+            let tools = Manifest::parse(&raw).ok()?.requires.tools;
+            (!tools.is_empty()).then_some((id, tools))
+        })
+        .collect())
 }
 
 #[cfg(test)]

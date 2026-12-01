@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Herdr",
   "summary": "Live Herdr sessions and agents, with their terminals inside Veronica.",
+  "icon": "columns-3",
   "category": "agents",
   "guide": "guide.md",
   "engines": {

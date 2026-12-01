@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "App Maintenance",
   "summary": "Packages, updates across apt, snap and flatpak, and review-first removal.",
+  "icon": "wrench",
   "category": "system",
   "guide": "guide.md",
   "engines": {

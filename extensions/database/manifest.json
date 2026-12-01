@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Database",
   "summary": "Explore databases and run guarded production mutations.",
+  "icon": "database",
   "category": "system",
   "guide": "guide.md",
   "engines": {
