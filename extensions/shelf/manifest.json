@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "File Shelf",
   "summary": "Owned file copies shared by the notch and the native drop shelf.",
+  "icon": "folder",
   "category": "desk",
   "guide": "guide.md",
   "engines": {

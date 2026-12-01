@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Attention",
   "summary": "Understand where your time goes and protect focused work.",
+  "icon": "hourglass",
   "category": "agents",
   "guide": "guide.md",
   "engines": {

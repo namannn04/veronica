@@ -189,7 +189,7 @@ async fn tool_checks(id: &str, tools: &[String]) -> Vec<Check> {
     if tools.is_empty() {
         return Vec::new();
     }
-    let reports = veronica_system::tools::catalogue().await;
+    let reports = veronica_system::tools::catalogue(&veronica_system::tools::Wants::new()).await;
     tools
         .iter()
         .map(|tool| {

@@ -2,6 +2,7 @@ use anyhow::{Context, Result};
 use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 
 const LABEL: &str = "main";
+pub(crate) const SERVICES_ROUTE: &str = "ext:system/services";
 
 pub(crate) fn show(app: &tauri::AppHandle, route: Option<&str>) -> Result<()> {
     if let Some(window) = app.get_webview_window(LABEL) {

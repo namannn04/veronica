@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "System",
   "summary": "Running apps, listening ports, Docker, audio and Bluetooth for this computer.",
+  "icon": "cpu",
   "category": "system",
   "guide": "guide.md",
   "engines": {

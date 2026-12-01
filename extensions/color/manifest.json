@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Color Picker",
   "summary": "Sample a colour from the screen and keep a swatch history.",
+  "icon": "pipette",
   "category": "utilities",
   "guide": "guide.md",
   "engines": {

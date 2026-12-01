@@ -34,7 +34,6 @@ pub struct ExtensionEntry {
     pub defaults_key: &'static str,
     pub required_capabilities: &'static [Capability],
     pub optional_capabilities: &'static [Capability],
-    pub required_tools: &'static [&'static str],
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -94,7 +93,6 @@ pub const ENTRIES: &[ExtensionEntry] = &[
         defaults_key: "menuBarSystemStats",
         required_capabilities: &[SystemMetrics],
         optional_capabilities: &[],
-        required_tools: &[],
     },
     ExtensionEntry {
         id: "micMute",
@@ -106,7 +104,6 @@ pub const ENTRIES: &[ExtensionEntry] = &[
         defaults_key: "micMuteEnabled",
         required_capabilities: &[MicrophoneControl],
         optional_capabilities: &[GlobalShortcuts],
-        required_tools: &[],
     },
     ExtensionEntry {
         id: "lidAwake",
@@ -118,7 +115,6 @@ pub const ENTRIES: &[ExtensionEntry] = &[
         defaults_key: "lidAwakeEnabled",
         required_capabilities: &[PreventSleep],
         optional_capabilities: &[],
-        required_tools: &[],
     },
     ExtensionEntry {
         id: "notchShelf",
@@ -130,7 +126,6 @@ pub const ENTRIES: &[ExtensionEntry] = &[
         defaults_key: "notchShelfEnabled",
         required_capabilities: &[ShellIntegration],
         optional_capabilities: &[ExternalMediaControl],
-        required_tools: &[],
     },
     ExtensionEntry {
         id: "presenter",
@@ -142,7 +137,6 @@ pub const ENTRIES: &[ExtensionEntry] = &[
         defaults_key: "presenterEnabled",
         required_capabilities: &[ScreenShareDetection],
         optional_capabilities: &[],
-        required_tools: &[],
     },
 ];
 
@@ -348,7 +342,6 @@ mod tests {
             defaults_key: "dimmerEnabled",
             required_capabilities: &[Capability::WindowDimming],
             optional_capabilities: &[],
-            required_tools: &[],
         };
         for kind in [SessionKind::Wayland, SessionKind::X11] {
             assert_eq!(
