@@ -343,8 +343,6 @@ pub(crate) fn shell_extension_enable(
 pub(crate) async fn shell_action(action: String) -> CommandResult<()> {
     let method = match action.as_str() {
         "cleanKeys" => "CleanKeys",
-        "pickColor" => "PickColor",
-        "showClipboard" => "ShowClipboard",
         _ => return Err(format!("unknown Shell action: {action}")),
     };
     call_shell_method(method).await
