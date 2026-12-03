@@ -34,7 +34,7 @@ pub(crate) enum KeystrokeCommand {
     },
 }
 
-pub(crate) async fn run(command: &KeystrokeCommand, output: Output<'_>) -> Result<()> {
+pub(crate) fn run(command: &KeystrokeCommand, output: Output<'_>) -> Result<()> {
     let path = AppDirectories::current()?.settings_file();
     let mut settings = Settings::load(&path)?;
 
@@ -72,7 +72,7 @@ pub(crate) async fn run(command: &KeystrokeCommand, output: Output<'_>) -> Resul
     }
 
     let resolved = KeystrokeHighlightSettings::read(&settings);
-    let can_apply = veronica_system::detect_session().await.is_gnome;
+    let can_apply = veronica_core::DesktopSession::detect().is_gnome;
     let document = report(&resolved, can_apply);
 
     output.emit(&document, || {

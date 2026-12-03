@@ -44,7 +44,7 @@ pub(crate) fn apply(settings: &mut Settings, update: &Update) -> Result<(), Stri
     Ok(())
 }
 
-pub(crate) async fn call(method: &str, arguments: Value) -> Result<Value, ErrorObject> {
+pub(crate) fn call(method: &str, arguments: Value) -> Result<Value, ErrorObject> {
     let fail = |error: anyhow::Error| failure(&error);
     let path = AppDirectories::current().map_err(fail)?.settings_file();
     let mut settings = Settings::load(&path).map_err(fail)?;
@@ -58,7 +58,7 @@ pub(crate) async fn call(method: &str, arguments: Value) -> Result<Value, ErrorO
         }
         other => return Err(ErrorObject::method_not_found(other)),
     }
-    let can_apply = veronica_system::detect_session().await.is_gnome;
+    let can_apply = veronica_core::DesktopSession::detect().is_gnome;
     Ok(report(&FocusDimSettings::read(&settings), can_apply))
 }
 

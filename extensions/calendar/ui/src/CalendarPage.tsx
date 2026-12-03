@@ -13,7 +13,8 @@ import {
   SkeletonText,
   Stack,
 } from "@veronica/ui";
-import { useClient } from "@veronica/ui/frame";
+import { frameVisibility, useClient } from "@veronica/ui/frame";
+import { startVisiblePolling } from "@veronica/ui/polling";
 import { CalendarCheck, CalendarDays, ExternalLink, RefreshCw, Video } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { eventSlot, untilLabel } from "./format";
@@ -56,19 +57,16 @@ export function CalendarPage() {
   }, [load]);
 
   useEffect(() => {
-    const reload = window.setInterval(() => {
-      if (!document.hidden) {
-        void load(true);
-      }
-    }, RELOAD_MS);
-    const tick = window.setInterval(() => {
-      if (!document.hidden) {
-        setTick((value) => value + 1);
-      }
-    }, TICK_MS);
+    const stopReload = startVisiblePolling(() => load(true), RELOAD_MS, frameVisibility, false);
+    const stopTick = startVisiblePolling(
+      async () => setTick((value) => value + 1),
+      TICK_MS,
+      frameVisibility,
+      false,
+    );
     return () => {
-      window.clearInterval(reload);
-      window.clearInterval(tick);
+      stopReload();
+      stopTick();
     };
   }, [load]);
 

@@ -47,7 +47,7 @@ impl Extension for FocusDim {
         };
         let capture = Capture::new(params.json);
         let Root::FocusDim(command) = &program.root;
-        let outcome = cli::run(command, capture.output()).await;
+        let outcome = cli::run(command, capture.output());
         Ok(capture.finish(outcome))
     }
 
@@ -56,7 +56,7 @@ impl Extension for FocusDim {
         _context: Context,
         params: RpcCallParams,
     ) -> Result<Value, ErrorObject> {
-        rpc::call(&params.method, params.params).await
+        rpc::call(&params.method, params.params)
     }
 }
 

@@ -6202,7 +6202,6 @@ dependencies = [
  "serde_json",
  "veronica-core",
  "veronica-sdk",
- "veronica-system",
 ]
 
 [[package]]
@@ -6228,7 +6227,6 @@ dependencies = [
  "serde_json",
  "veronica-core",
  "veronica-sdk",
- "veronica-system",
 ]
 
 [[package]]
