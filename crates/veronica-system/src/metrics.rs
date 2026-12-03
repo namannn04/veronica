@@ -50,6 +50,12 @@ impl MemoryStats {
     }
 }
 
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Pulse {
+    pub cpu_percent: f32,
+    pub memory: MemoryStats,
+}
+
 #[derive(Debug, Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DiskStats {
@@ -187,7 +193,7 @@ impl MetricsSampler {
         }
     }
 
-    pub fn sample(&mut self) -> SystemSnapshot {
+    fn refresh_cpu_and_memory(&mut self) {
         if !self.primed {
             self.system.refresh_cpu_all();
             std::thread::sleep(MIN_CPU_INTERVAL);
@@ -196,6 +202,28 @@ impl MetricsSampler {
         self.system.refresh_cpu_all();
         self.system
             .refresh_memory_specifics(MemoryRefreshKind::everything());
+    }
+
+    fn memory(&self) -> MemoryStats {
+        MemoryStats {
+            total_bytes: self.system.total_memory(),
+            used_bytes: self.system.used_memory(),
+            available_bytes: self.system.available_memory(),
+            swap_total_bytes: self.system.total_swap(),
+            swap_used_bytes: self.system.used_swap(),
+        }
+    }
+
+    pub fn pulse(&mut self) -> Pulse {
+        self.refresh_cpu_and_memory();
+        Pulse {
+            cpu_percent: self.system.global_cpu_usage(),
+            memory: self.memory(),
+        }
+    }
+
+    pub fn sample(&mut self) -> SystemSnapshot {
+        self.refresh_cpu_and_memory();
         self.disks.refresh_list();
         self.networks.refresh_list();
 
@@ -214,13 +242,7 @@ impl MetricsSampler {
             frequency_mhz: cpus.first().map_or(0, sysinfo::Cpu::frequency),
         };
 
-        let memory = MemoryStats {
-            total_bytes: self.system.total_memory(),
-            used_bytes: self.system.used_memory(),
-            available_bytes: self.system.available_memory(),
-            swap_total_bytes: self.system.total_swap(),
-            swap_used_bytes: self.system.used_swap(),
-        };
+        let memory = self.memory();
 
         let disks = self
             .disks

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Notch Tools",
   "summary": "Image conversion and QR codes for the notch's tools panel.",
+  "icon": "image",
   "category": "desk",
   "guide": "guide.md",
   "engines": {

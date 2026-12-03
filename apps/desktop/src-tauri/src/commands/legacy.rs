@@ -519,8 +519,11 @@ pub(crate) fn backup_import(
 }
 
 #[tauri::command]
-pub(crate) async fn tools_readiness() -> CommandResult<veronica_system::tools::Survey> {
-    Ok(veronica_system::tools::survey().await)
+pub(crate) async fn tools_readiness(
+    state: State<'_, AppState>,
+) -> CommandResult<veronica_system::tools::Survey> {
+    let wants = veronica_host::registry::tool_wants(state.extensions.layout()).map_err(fail)?;
+    Ok(veronica_system::tools::survey(&wants).await)
 }
 
 fn requested_tool(id: &str) -> CommandResult<&'static veronica_core::tools::ToolSpec> {

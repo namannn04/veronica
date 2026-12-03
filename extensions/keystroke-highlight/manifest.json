@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Keystroke Highlight",
   "summary": "Shows each key press on screen for demos and recordings.",
+  "icon": "keyboard",
   "category": "desk",
   "guide": "guide.md",
   "engines": {

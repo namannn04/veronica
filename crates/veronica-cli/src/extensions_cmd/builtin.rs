@@ -1,15 +1,13 @@
 use std::fmt::Write as _;
 use std::path::Path;
 
+use crate::format::{self, Output};
 use anyhow::Result;
 use serde::Serialize;
 use veronica_core::{
     Capabilities, Capability, CapabilityState, ExtensionAvailability, ExtensionEntry,
     ExtensionGroup, Settings,
 };
-use veronica_system::tools::Report as ToolReport;
-
-use crate::format::{self, Output};
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -35,7 +33,6 @@ struct Info {
     availability: ExtensionAvailability,
     required_capabilities: Vec<CapabilityReport>,
     optional_capabilities: Vec<CapabilityReport>,
-    required_tools: Vec<ToolReport>,
 }
 
 #[derive(Serialize)]
@@ -46,10 +43,9 @@ struct Mutation {
     enabled: bool,
     #[serde(flatten)]
     availability: ExtensionAvailability,
-    missing_tools: Vec<&'static str>,
 }
 
-pub(super) async fn switch(
+pub(super) fn switch(
     settings_file: &Path,
     capabilities: &Capabilities,
     entry: &'static ExtensionEntry,
@@ -58,24 +54,14 @@ pub(super) async fn switch(
 ) -> Result<()> {
     write_switch(settings_file, entry, enabled)?;
     let availability = entry.availability(capabilities);
-    let missing_tools: Vec<&'static str> = if enabled && !entry.required_tools.is_empty() {
-        let reports = veronica_system::tools::catalogue().await;
-        veronica_system::tools::unmet(entry, &reports)
-            .into_iter()
-            .map(|tool| tool.id)
-            .collect()
-    } else {
-        Vec::new()
-    };
     if enabled {
-        warn_shortfalls(&availability, &missing_tools);
+        warn_shortfalls(&availability);
     }
     let result = Mutation {
         id: entry.id,
         origin: "builtin",
         enabled,
         availability,
-        missing_tools,
     };
     output.emit(&result, || {
         if enabled {
@@ -86,18 +72,12 @@ pub(super) async fn switch(
     })
 }
 
-pub(super) async fn info(
+pub(super) fn info(
     settings: &Settings,
     capabilities: &Capabilities,
     entry: &'static ExtensionEntry,
     output: Output,
 ) -> Result<()> {
-    let tools = veronica_system::tools::catalogue().await;
-    let required_tools = entry
-        .required_tools
-        .iter()
-        .filter_map(|id| tools.iter().find(|report| report.id == *id).cloned())
-        .collect();
     let report = Info {
         id: entry.id,
         title: entry.title,
@@ -109,7 +89,6 @@ pub(super) async fn info(
         availability: entry.availability(capabilities),
         required_capabilities: capability_reports(entry.required_capabilities, capabilities),
         optional_capabilities: capability_reports(entry.optional_capabilities, capabilities),
-        required_tools,
     };
     output.emit(&report, || render_info(&report))
 }
@@ -163,18 +142,6 @@ fn render_info(report: &Info) -> String {
             format::table(&["capability", "state", "backend"], &rows)
         );
     }
-    if !report.required_tools.is_empty() {
-        let rows: Vec<Vec<String>> = report
-            .required_tools
-            .iter()
-            .map(|tool| vec![tool.id.to_string(), tool.readiness.summary()])
-            .collect();
-        let _ = write!(
-            out,
-            "\n\nRequired tools\n{}",
-            format::table(&["tool", "state"], &rows)
-        );
-    }
     out
 }
 
@@ -184,7 +151,7 @@ fn write_switch(path: &Path, entry: &ExtensionEntry, enabled: bool) -> Result<()
     settings.save(path)
 }
 
-fn warn_shortfalls(availability: &ExtensionAvailability, missing_tools: &[&str]) {
+fn warn_shortfalls(availability: &ExtensionAvailability) {
     let missing_capabilities = match availability {
         ExtensionAvailability::Available => &[][..],
         ExtensionAvailability::Degraded { missing }
@@ -199,9 +166,6 @@ fn warn_shortfalls(availability: &ExtensionAvailability, missing_tools: &[&str])
                 .collect::<Vec<_>>()
                 .join(", ")
         );
-    }
-    if !missing_tools.is_empty() {
-        eprintln!("still needs tools: {}", missing_tools.join(", "));
     }
 }
 

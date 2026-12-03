@@ -22,7 +22,9 @@ pub(crate) enum ToolCommand {
 pub(crate) async fn run(command: &ToolCommand, output: Output, yes: bool) -> Result<()> {
     match command {
         ToolCommand::Ls => {
-            let reports = veronica_system::tools::catalogue().await;
+            let layout = veronica_host::layout::Layout::current()?;
+            let wants = veronica_host::registry::tool_wants(&layout)?;
+            let reports = veronica_system::tools::catalogue(&wants).await;
 
             output.emit(&reports, || {
                 let rows: Vec<Vec<String>> = reports
@@ -74,49 +76,6 @@ pub(crate) async fn run(command: &ToolCommand, output: Output, yes: bool) -> Res
                     None => format!("{reason}\n\n{instruction}"),
                 },
             })
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use veronica_core::tools::wanted_by;
-
-    fn packaged_tools() -> Vec<String> {
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../extensions");
-        std::fs::read_dir(root)
-            .unwrap()
-            .filter_map(|entry| std::fs::read(entry.ok()?.path().join("manifest.json")).ok())
-            .filter_map(|raw| serde_json::from_slice::<serde_json::Value>(&raw).ok())
-            .flat_map(|manifest| {
-                manifest["requires"]["tools"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .filter_map(|tool| tool.as_str().map(String::from))
-                    .collect::<Vec<_>>()
-            })
-            .collect()
-    }
-
-    #[test]
-    fn every_tool_in_the_catalogue_is_wanted_by_an_extension() {
-        let packaged = packaged_tools();
-        for tool in veronica_core::tools::CATALOG {
-            assert!(
-                !wanted_by(tool.id).is_empty() || packaged.iter().any(|id| id == tool.id),
-                "no extension declares '{}'",
-                tool.id
-            );
-        }
-    }
-
-    #[test]
-    fn a_tool_names_the_extension_that_wanted_it() {
-        for entry in veronica_core::extensions::ENTRIES {
-            for tool in entry.required_tools {
-                assert!(wanted_by(tool).contains(&entry.title), "{tool}");
-            }
         }
     }
 }

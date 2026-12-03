@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Developer Workspace",
   "summary": "Project Doctor and a playground for a local Graftcode Gateway.",
+  "icon": "terminal",
   "category": "agents",
   "guide": "guide.md",
   "engines": {

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Emoji",
   "summary": "Search the emoji catalogue, copy what you pick and open the picker on a shortcut.",
+  "icon": "smile",
   "category": "utilities",
   "guide": "guide.md",
   "engines": {

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Quinjet",
   "summary": "Discover review workspaces and open a worktree in Quinjet.",
+  "icon": "git-branch",
   "category": "agents",
   "guide": "guide.md",
   "engines": {

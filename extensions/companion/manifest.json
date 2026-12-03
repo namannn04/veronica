@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Companion",
   "summary": "Your notes and voice memos, remembered and searchable.",
+  "icon": "notebook-pen",
   "category": "agents",
   "guide": "guide.md",
   "engines": {

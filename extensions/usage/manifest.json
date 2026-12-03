@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Agent Usage",
   "summary": "Claude and Codex limits, usage stats, and alerts.",
+  "icon": "gauge",
   "category": "agents",
   "guide": "guide.md",
   "engines": {
