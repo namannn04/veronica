@@ -17,7 +17,7 @@ import {
   Toolbar,
 } from "@veronica/ui";
 import { colorScale, DayBars, HourBars, RankedBars, SpendCalendar } from "@veronica/ui/charts";
-import { modelLabel, money, timeAgo, tokens } from "@veronica/ui/format";
+import { dayLabel, modelLabel, money, timeAgo, tokens } from "@veronica/ui/format";
 import { BarChart3, RefreshCw, Share2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { errorText, ipc, listenEvent } from "./api";
@@ -359,6 +359,12 @@ export function UsagePage() {
 
       {board && (
         <div className="usage-sensitive usage-board">
+          {board.rangeExceedsHistory && board.historyStart && (
+            <Notice compact>
+              Usage history starts {dayLabel(board.historyStart)}, so the {rangeLabel.toLowerCase()}{" "}
+              show the same usage as All.
+            </Notice>
+          )}
           <StatGrid min={180}>
             <Stat
               label="Estimated API cost"

@@ -108,6 +108,8 @@ pub struct Dashboard {
     pub projects: Vec<ProjectRollup>,
     pub active_days: usize,
     pub session_count: usize,
+    pub history_start: Option<String>,
+    pub range_exceeds_history: bool,
 }
 
 fn accumulate(target: &mut NamedAmount, row: &ModelRow) {
@@ -447,6 +449,20 @@ fn sessions_in(document: &UsageDocument, range: &DayRange, selection: &SourceSel
     ids.len()
 }
 
+pub fn history_start(document: &UsageDocument, selection: &SourceSelection) -> Option<String> {
+    document
+        .daily
+        .iter()
+        .filter(|day| {
+            day.by_source.iter().any(|(source, rows)| {
+                selection.includes(source, document)
+                    && rows.iter().any(|row| row.tokens() > 0 || row.cost > 0.0)
+            })
+        })
+        .map(|day| day.period.clone())
+        .min()
+}
+
 pub fn dashboard(
     document: &UsageDocument,
     range: &DayRange,
@@ -455,6 +471,11 @@ pub fn dashboard(
     let days = per_day(document, range, selection);
     let active_days = days.iter().filter(|d| d.cost > 0.0 || d.tokens > 0).count();
     let session_count = sessions_in(document, range, selection);
+    let history_start = history_start(document, selection);
+    let range_exceeds_history = match (&range.start, &history_start) {
+        (Some(start), Some(first)) => start < first,
+        _ => false,
+    };
 
     Dashboard {
         totals: totals(document, range, selection),
@@ -466,6 +487,8 @@ pub fn dashboard(
         days,
         active_days,
         session_count,
+        history_start,
+        range_exceeds_history,
     }
 }
 
@@ -854,6 +877,37 @@ mod tests {
             dashboard(&doc, &one_day, &SourceSelection::All).session_count,
             1
         );
+    }
+
+    #[test]
+    fn history_starts_at_the_first_day_with_usage_for_the_selection() {
+        let mut doc = document();
+        doc.daily[0].by_source.remove("cli");
+        assert_eq!(
+            history_start(&doc, &SourceSelection::All).as_deref(),
+            Some("2026-08-18")
+        );
+        assert_eq!(
+            history_start(&doc, &SourceSelection::Only(vec!["cli".into()])).as_deref(),
+            Some("2026-08-19")
+        );
+        assert_eq!(
+            history_start(&doc, &SourceSelection::Only(vec!["gemini".into()])),
+            None
+        );
+    }
+
+    #[test]
+    fn a_range_reaching_before_the_history_is_flagged() {
+        let doc = document();
+        let today = chrono::NaiveDate::from_ymd_opt(2026, 8, 19).unwrap();
+        let week = dashboard(&doc, &DayRange::last_days(7, today), &SourceSelection::All);
+        assert_eq!(week.history_start.as_deref(), Some("2026-08-18"));
+        assert!(week.range_exceeds_history);
+        let two_days = dashboard(&doc, &DayRange::last_days(2, today), &SourceSelection::All);
+        assert!(!two_days.range_exceeds_history);
+        let all = dashboard(&doc, &DayRange::default(), &SourceSelection::All);
+        assert!(!all.range_exceeds_history, "All has no start to compare");
     }
 
     #[test]

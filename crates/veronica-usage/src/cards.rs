@@ -507,6 +507,8 @@ mod tests {
             }],
             active_days: 3,
             session_count: 41,
+            history_start: Some("2026-08-30".into()),
+            range_exceeds_history: false,
         }
     }
 
