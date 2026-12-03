@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Clipboard",
   "summary": "Clipboard history, searchable, with one-click copy back.",
+  "icon": "clipboard-list",
   "category": "utilities",
   "guide": "guide.md",
   "engines": {

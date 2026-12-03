@@ -90,14 +90,6 @@ pub fn spec(id: &str) -> Option<&'static ToolSpec> {
     CATALOG.iter().find(|tool| tool.id == id)
 }
 
-pub fn wanted_by(id: &str) -> Vec<&'static str> {
-    crate::extensions::ENTRIES
-        .iter()
-        .filter(|entry| entry.required_tools.contains(&id))
-        .map(|entry| entry.title)
-        .collect()
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ToolRule {
     All,
@@ -109,14 +101,6 @@ pub fn rule(extension_id: &str) -> ToolRule {
         "usage" => ToolRule::Any,
         _ => ToolRule::All,
     }
-}
-
-pub fn required_by(entry: &crate::extensions::ExtensionEntry) -> Vec<&'static ToolSpec> {
-    entry
-        .required_tools
-        .iter()
-        .filter_map(|id| spec(id))
-        .collect()
 }
 
 pub fn search_path() -> Vec<PathBuf> {
@@ -173,12 +157,21 @@ mod tests {
 
     #[test]
     fn every_declared_tool_is_in_the_catalogue() {
-        for entry in crate::extensions::ENTRIES {
-            for id in entry.required_tools {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../extensions");
+        for entry in fs::read_dir(root).unwrap() {
+            let path = entry.unwrap().path().join("manifest.json");
+            let Ok(raw) = fs::read(&path) else { continue };
+            let manifest: serde_json::Value = serde_json::from_slice(&raw).unwrap();
+            for id in manifest["requires"]["tools"]
+                .as_array()
+                .into_iter()
+                .flatten()
+            {
+                let id = id.as_str().unwrap();
                 assert!(
                     spec(id).is_some(),
-                    "extension {} needs tool '{id}', which is not in the catalogue",
-                    entry.id
+                    "{} needs tool '{id}', which is not in the catalogue",
+                    path.display()
                 );
             }
         }

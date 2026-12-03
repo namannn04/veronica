@@ -323,7 +323,7 @@ async fn info(env: &Env, id: &str) -> Result<()> {
     if installed.get(id).is_none() {
         if let Some(entry) = veronica_core::extensions::entry(id) {
             let capabilities = capabilities().await;
-            return builtin::info(&env.settings()?, &capabilities, entry, env.output).await;
+            return builtin::info(&env.settings()?, &capabilities, entry, env.output);
         }
     }
     packages::info(env, &installed, id)
@@ -346,7 +346,6 @@ async fn switch(env: &Env, id: &str, enabled: bool) -> Result<()> {
         enabled,
         env.output,
     )
-    .await
 }
 
 #[derive(Serialize)]

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Music",
   "summary": "Controls every player through MPRIS: Spotify, a browser tab, VLC.",
+  "icon": "music",
   "category": "media",
   "guide": "guide.md",
   "engines": {

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Machines",
   "summary": "Your other computers over SSH: stats, files, Docker, and a terminal.",
+  "icon": "server",
   "category": "system",
   "guide": "guide.md",
   "engines": {

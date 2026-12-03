@@ -33,7 +33,9 @@ impl Instance {
         if let Some(app) = self.app.get() {
             let handle = app.clone();
             let _ = app.run_on_main_thread(move || {
-                if let Err(error) = crate::main_window::show(&handle, Some("services")) {
+                if let Err(error) =
+                    crate::main_window::show(&handle, Some(crate::main_window::SERVICES_ROUTE))
+                {
                     tracing::warn!("cannot open developer services: {error:#}");
                 }
             });

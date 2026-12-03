@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Focus Dim",
   "summary": "Dims everything behind the window you are working in.",
+  "icon": "contrast",
   "category": "desk",
   "guide": "guide.md",
   "engines": {

@@ -4,6 +4,7 @@
   "version": "1.0",
   "title": "Site Audit",
   "summary": "Crawl a site's sitemap and check each page's metadata.",
+  "icon": "scan-search",
   "category": "utilities",
   "guide": "guide.md",
   "engines": {

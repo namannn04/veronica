@@ -52,7 +52,7 @@ pub struct Report {
     pub display_name: &'static str,
     pub why: &'static str,
     pub instruction: &'static str,
-    pub wanted_by: Vec<&'static str>,
+    pub wanted_by: Vec<String>,
     #[serde(flatten)]
     pub readiness: Readiness,
 }
@@ -66,53 +66,63 @@ impl Report {
     }
 }
 
-pub async fn catalogue() -> Vec<Report> {
+pub type Wants = BTreeMap<String, Vec<String>>;
+
+pub async fn catalogue(wants: &Wants) -> Vec<Report> {
     let probes = veronica_core::tools::CATALOG.iter().map(|tool| async move {
         Report {
             id: tool.id,
             display_name: tool.display_name,
             why: tool.why,
             instruction: tool.instruction,
-            wanted_by: veronica_core::tools::wanted_by(tool.id),
+            wanted_by: wanted_by(tool.id, wants),
             readiness: readiness(tool).await,
         }
     });
     futures_util::future::join_all(probes).await
 }
 
+fn wanted_by(tool: &str, wants: &Wants) -> Vec<String> {
+    wants
+        .iter()
+        .filter(|(_, tools)| tools.iter().any(|id| id == tool))
+        .map(|(extension, _)| extension.clone())
+        .collect()
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Survey {
     pub tools: Vec<Report>,
-    pub unmet: BTreeMap<&'static str, Vec<&'static str>>,
+    pub unmet: BTreeMap<String, Vec<&'static str>>,
 }
 
-pub async fn survey() -> Survey {
-    let tools = catalogue().await;
-    let unmet = veronica_core::extensions::ENTRIES
+pub async fn survey(wants: &Wants) -> Survey {
+    let tools = catalogue(wants).await;
+    let unmet = wants
         .iter()
-        .filter_map(|entry| {
-            let missing: Vec<&'static str> = unmet(entry, &tools)
+        .filter_map(|(extension, required)| {
+            let missing: Vec<&'static str> = unmet(extension, required, &tools)
                 .into_iter()
                 .map(|tool| tool.id)
                 .collect();
-            (!missing.is_empty()).then_some((entry.id, missing))
+            (!missing.is_empty()).then(|| (extension.clone(), missing))
         })
         .collect();
     Survey { tools, unmet }
 }
 
-pub fn unmet(
-    entry: &veronica_core::extensions::ExtensionEntry,
-    reports: &[Report],
-) -> Vec<&'static ToolSpec> {
-    let required = veronica_core::tools::required_by(entry);
+pub fn unmet(extension: &str, required: &[String], reports: &[Report]) -> Vec<&'static ToolSpec> {
+    let required: Vec<&'static ToolSpec> = required
+        .iter()
+        .filter_map(|id| veronica_core::tools::spec(id))
+        .collect();
     let installed = |tool: &ToolSpec| {
         reports
             .iter()
             .any(|report| report.id == tool.id && report.readiness.is_installed())
     };
-    match veronica_core::tools::rule(entry.id) {
+    match veronica_core::tools::rule(extension) {
         veronica_core::tools::ToolRule::Any if required.iter().any(|tool| installed(tool)) => {
             Vec::new()
         }
@@ -399,7 +409,7 @@ mod tests {
             display_name: tool.display_name,
             why: tool.why,
             instruction: tool.instruction,
-            wanted_by: veronica_core::tools::wanted_by(tool.id),
+            wanted_by: Vec::new(),
             readiness: if installed {
                 Readiness::Installed {
                     path: format!("/usr/bin/{id}"),
@@ -415,56 +425,40 @@ mod tests {
         tools.into_iter().map(|tool| tool.id).collect()
     }
 
+    fn owned(tools: &[&str]) -> Vec<String> {
+        tools.iter().map(|tool| (*tool).to_string()).collect()
+    }
+
     #[test]
     fn herdr_without_herdr_is_unmet() {
-        let needs_herdr = veronica_core::extensions::ExtensionEntry {
-            id: "board",
-            title: "Board",
-            subtitle: "Needs Herdr.",
-            icon: "columns-3",
-            group: veronica_core::extensions::ExtensionGroup::Agent,
-            featured: false,
-            defaults_key: "boardEnabled",
-            required_capabilities: &[],
-            optional_capabilities: &[],
-            required_tools: &["herdr"],
-        };
         let reports = vec![report("herdr", false)];
-        assert_eq!(ids(unmet(&needs_herdr, &reports)), vec!["herdr"]);
+        assert_eq!(
+            ids(unmet("herdr", &owned(&["herdr"]), &reports)),
+            vec!["herdr"]
+        );
     }
 
     #[test]
     fn an_extension_that_needs_no_tool_is_never_unmet() {
-        let toolless = veronica_core::extensions::ExtensionEntry {
-            id: "toolless",
-            title: "Toolless",
-            subtitle: "Needs nothing installed.",
-            icon: "smile",
-            group: veronica_core::extensions::ExtensionGroup::Utilities,
-            featured: false,
-            defaults_key: "toollessEnabled",
-            required_capabilities: &[],
-            optional_capabilities: &[],
-            required_tools: &[],
-        };
-        assert!(unmet(&toolless, &[]).is_empty());
+        assert!(unmet("toolless", &[], &[]).is_empty());
+    }
+
+    #[test]
+    fn usage_is_met_by_either_agent() {
+        let reports = vec![report("claude", true), report("codex", false)];
+        assert!(unmet("usage", &owned(&["claude", "codex"]), &reports).is_empty());
     }
 
     #[tokio::test]
-    async fn a_survey_only_names_real_extensions_and_real_shortfalls() {
-        let survey = survey().await;
+    async fn a_survey_only_names_extensions_that_want_tools() {
+        let wants = Wants::from([("board".to_string(), owned(&["herdr"]))]);
+        let survey = survey(&wants).await;
         assert_eq!(survey.tools.len(), veronica_core::tools::CATALOG.len());
+        let herdr = survey.tools.iter().find(|tool| tool.id == "herdr").unwrap();
+        assert_eq!(herdr.wanted_by, vec!["board".to_string()]);
         for (extension, missing) in &survey.unmet {
-            assert!(
-                veronica_core::extensions::ENTRIES
-                    .iter()
-                    .any(|entry| entry.id == *extension),
-                "'{extension}' is not an extension"
-            );
-            assert!(!missing.is_empty(), "'{extension}' is short of nothing");
-            for id in missing {
-                assert!(veronica_core::tools::spec(id).is_some());
-            }
+            assert_eq!(extension, "board");
+            assert_eq!(missing, &vec!["herdr"]);
         }
     }
 

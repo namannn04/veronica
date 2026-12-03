@@ -182,7 +182,7 @@ fn run(background: bool, shelf: bool, tools: bool, services: bool) -> Result<()>
             } else if shelf {
                 file_shelf::show(&handle)?;
             } else if services {
-                main_window::show(&handle, Some("services"))?;
+                main_window::show(&handle, Some(main_window::SERVICES_ROUTE))?;
             } else if !background {
                 main_window::show(&handle, Some("home"))?;
             }
