@@ -32,6 +32,9 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.27" date="2026-12-03">
+      <description><p>Veronica is now a small host with a Library of extensions: choose a Simple or Developer starter set on first run and add or remove features at any time, offline, from packages that ship inside the app. vr reaches every installed extension and serves its commands to coding agents over MCP. Agent usage keeps its spend when model prices cannot be fetched or old transcripts are removed, and explains when a range reaches before the history. Extension backends and hidden pages do less work in the background.</p></description>
+    </release>
     <release version="0.1.26" date="2026-11-24">
       <description><p>New Veronica logo across the app and package icons, tray, sidebar, About page and website. The notch Home tab now shows the logo.</p></description>
     </release>
