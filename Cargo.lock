@@ -5949,7 +5949,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "veronica-audit"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5963,7 +5963,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-calendar"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5976,7 +5976,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-cli"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6001,7 +6001,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-core"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6016,7 +6016,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-database"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6041,7 +6041,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-desktop"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6065,7 +6065,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-attention"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6079,7 +6079,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-audit"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6093,7 +6093,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-calendar"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6108,7 +6108,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-clipboard"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6121,7 +6121,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-color"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6136,7 +6136,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-companion"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6151,7 +6151,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-database"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6166,7 +6166,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-emoji"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6181,7 +6181,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-fixture"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6193,7 +6193,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-focus-dim"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6205,7 +6205,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-herdr"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6218,7 +6218,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-keystroke-highlight"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6230,7 +6230,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-machines"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6242,7 +6242,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-maintenance"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6256,7 +6256,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-media"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6272,7 +6272,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-quinjet"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6287,7 +6287,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-shelf"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6299,7 +6299,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-system"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6313,7 +6313,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-usage"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6330,7 +6330,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-utility"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6342,7 +6342,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-ext-workspace"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6354,7 +6354,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-host"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6383,7 +6383,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-machines"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6396,7 +6396,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-media"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "serde",
@@ -6406,7 +6406,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-pack"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6425,7 +6425,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-protocol"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "schemars 1.2.3",
  "serde",
@@ -6435,7 +6435,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-sdk"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "clap",
@@ -6452,7 +6452,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-system"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -6478,7 +6478,7 @@ dependencies = [
 
 [[package]]
 name = "veronica-usage"
-version = "0.1.26"
+version = "0.1.27"
 dependencies = [
  "anyhow",
  "chrono",

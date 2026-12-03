@@ -39,7 +39,7 @@ echo "deb [signed-by=/etc/apt/keyrings/veronica.gpg] https://veronica.namandadhi
 sudo apt update && sudo apt install veronica
 ```
 
-An AppImage, `Veronica_0.1.26_amd64.AppImage`, is on the
+An AppImage, `Veronica_0.1.27_amd64.AppImage`, is on the
 [latest release](https://github.com/namannn04/Veronica/releases/latest). It is
 the desktop app only, without the `vr` command or the shell extension.
 
