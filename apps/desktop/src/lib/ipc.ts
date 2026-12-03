@@ -85,8 +85,7 @@ export const ipc = {
   backupInspect: (path: string) => invoke<BackupSummary>("backup_inspect", { path }),
   backupImport: (path: string, confirm: boolean) =>
     invoke<ImportReport>("backup_import", { path, confirm }),
-  shellAction: (action: "cleanKeys" | "pickColor" | "showClipboard") =>
-    invoke<void>("shell_action", { action }),
+  shellAction: (action: "cleanKeys") => invoke<void>("shell_action", { action }),
 
   presenterState: () => invoke<PresenterView>("presenter_state"),
   extList: () => invoke<InstalledExtension[]>("ext_list"),

@@ -118,7 +118,11 @@ fn dispatch(method: &str, arguments: Value) -> anyhow::Result<Value> {
 
 pub(crate) async fn call(method: &str, arguments: Value) -> Result<Value, ErrorObject> {
     let value = if METHODS.contains(&method) {
-        dispatch(method, arguments)
+        let method = method.to_owned();
+        tokio::task::spawn_blocking(move || dispatch(&method, arguments))
+            .await
+            .map_err(anyhow::Error::from)
+            .and_then(|result| result)
     } else if chat::METHODS.contains(&method) {
         chat::dispatch(method, arguments).await
     } else {
