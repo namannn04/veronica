@@ -18,7 +18,7 @@ body:
   - type: input
     attributes:
       label: Veronica version
-      placeholder: "0.1.26"
+      placeholder: "0.1.27"
     validations:
       required: true
   - type: dropdown
