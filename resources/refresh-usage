@@ -302,20 +302,33 @@ HISTORY='
         | trimProject(.; $allowed)
         | select((.bySource | length) > 0) ]
     };
+  def rowTokens($rows):
+    [ ($rows // [])[] | (.inputTokens // 0) + (.outputTokens // 0)
+      + (.cacheCreationTokens // 0) + (.cacheReadTokens // 0) ] | add // 0;
+  def rowCost($rows):
+    [ ($rows // [])[].cost // 0 ] | add // 0;
+  def keepsHistory($oldRows; $newRows):
+    rowTokens($oldRows) as $oldTokens
+    | rowTokens($newRows) as $newTokens
+    | $oldTokens > $newTokens
+      or ($oldTokens == $newTokens and rowCost($newRows) == 0 and rowCost($oldRows) > 0);
   def mergeDay($old; $new):
     localSources(($old.bySource // {}) | keys) as $oldSources
     | (($new.bySource // {}) | keys) as $newSources
-    | ($oldSources - $newSources) as $carriedSources
+    | [ $oldSources[] | select(. as $source
+        | ($newSources | index($source) | not)
+          or keepsHistory($old.bySource[$source]; $new.bySource[$source])) ] as $carriedSources
     | trimDay($old; $carriedSources) as $history
+    | trimDay($new; $newSources - $carriedSources) as $fresh
     | {
         period: $new.period,
-        bySource: ($history.bySource + ($new.bySource // {})),
+        bySource: ($history.bySource + $fresh.bySource),
         hours: [ range(0; 24) as $hour
           | mergeHour(
               ($history.hours[$hour] // {});
-              ($new.hours[$hour] // {})
+              ($fresh.hours[$hour] // {})
             ) ],
-        projects: ($history.projects + ($new.projects // []))
+        projects: ($history.projects + $fresh.projects)
       };
   $previous[0] as $old
   | $fresh[0] as $new
