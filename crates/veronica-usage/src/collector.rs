@@ -386,4 +386,153 @@ mod tests {
         assert!(err.contains("no agent history"), "got: {err}");
         std::fs::remove_dir_all(&dir).ok();
     }
+
+    fn collector_program(name: &str) -> &'static str {
+        let start = COLLECTOR_SCRIPT
+            .find(&format!("\n{name}='"))
+            .unwrap_or_else(|| panic!("{name} is defined in the collector"))
+            + name.len()
+            + 3;
+        let length = COLLECTOR_SCRIPT[start..]
+            .find("\n'\n")
+            .expect("the program is closed");
+        &COLLECTOR_SCRIPT[start..start + length]
+    }
+
+    fn day(period: &str, sources: &[(&str, u64, f64)]) -> serde_json::Value {
+        let by_source: serde_json::Map<String, serde_json::Value> = sources
+            .iter()
+            .map(|(source, tokens, cost)| {
+                (
+                    (*source).to_string(),
+                    serde_json::json!([{"modelName": "m", "inputTokens": tokens,
+                        "outputTokens": 0, "cacheCreationTokens": 0,
+                        "cacheReadTokens": 0, "cost": cost}]),
+                )
+            })
+            .collect();
+        let hour_sources: serde_json::Map<String, serde_json::Value> = sources
+            .iter()
+            .map(|(source, tokens, cost)| {
+                (
+                    (*source).to_string(),
+                    serde_json::json!({"tokens": tokens, "cost": cost}),
+                )
+            })
+            .collect();
+        let mut hours = vec![serde_json::json!({}); 24];
+        hours[9] = serde_json::json!({"bySource": hour_sources, "byPath": {}});
+        serde_json::json!({"period": period, "bySource": by_source, "hours": hours, "projects": []})
+    }
+
+    fn document(days: &[serde_json::Value]) -> serde_json::Value {
+        serde_json::json!({
+            "schemaVersion": crate::models::SCHEMA_VERSION,
+            "generatedAt": "2026-12-03T00:00:00Z",
+            "sources": ["cli", "codex"],
+            "defaultSources": ["cli", "codex"],
+            "sourceMeta": {},
+            "sessions": [],
+            "daily": days
+        })
+    }
+
+    fn merge_history(
+        previous: &serde_json::Value,
+        fresh: &serde_json::Value,
+    ) -> Option<serde_json::Value> {
+        let dir = std::env::temp_dir().join(format!(
+            "veronica-history-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let previous_path = dir.join("previous.json");
+        let fresh_path = dir.join("fresh.json");
+        std::fs::write(&previous_path, previous.to_string()).unwrap();
+        std::fs::write(&fresh_path, fresh.to_string()).unwrap();
+        let output = std::process::Command::new("jq")
+            .arg("-n")
+            .arg("--slurpfile")
+            .arg("previous")
+            .arg(&previous_path)
+            .arg("--slurpfile")
+            .arg("fresh")
+            .arg(&fresh_path)
+            .arg(collector_program("HISTORY"))
+            .output();
+        std::fs::remove_dir_all(&dir).ok();
+        let output = output.ok()?;
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        Some(serde_json::from_slice(&output.stdout).unwrap())
+    }
+
+    fn source_tokens(document: &serde_json::Value, period: &str, source: &str) -> (u64, f64) {
+        let day = document["daily"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|day| day["period"] == period)
+            .unwrap();
+        let row = &day["bySource"][source][0];
+        let hour = &day["hours"][9]["bySource"][source];
+        assert_eq!(
+            hour["tokens"], row["inputTokens"],
+            "hours follow the kept rows"
+        );
+        (
+            row["inputTokens"].as_u64().unwrap(),
+            row["cost"].as_f64().unwrap(),
+        )
+    }
+
+    #[test]
+    fn history_keeps_a_day_whose_transcripts_were_partly_removed() {
+        let previous = document(&[day("2026-11-01", &[("cli", 100, 1.0), ("codex", 10, 0.1)])]);
+        let fresh = document(&[day("2026-11-01", &[("cli", 40, 0.4), ("codex", 12, 0.12)])]);
+        let Some(merged) = merge_history(&previous, &fresh) else {
+            return;
+        };
+        assert_eq!(source_tokens(&merged, "2026-11-01", "cli"), (100, 1.0));
+        assert_eq!(source_tokens(&merged, "2026-11-01", "codex"), (12, 0.12));
+        assert!((merged["totals"]["cost"].as_f64().unwrap() - 1.12).abs() < 1e-9);
+    }
+
+    #[test]
+    fn history_takes_a_growing_day_from_the_fresh_collection() {
+        let previous = document(&[day("2026-12-03", &[("cli", 100, 1.0)])]);
+        let fresh = document(&[day("2026-12-03", &[("cli", 150, 1.5)])]);
+        let Some(merged) = merge_history(&previous, &fresh) else {
+            return;
+        };
+        assert_eq!(source_tokens(&merged, "2026-12-03", "cli"), (150, 1.5));
+    }
+
+    #[test]
+    fn history_does_not_replace_priced_usage_with_an_unpriced_copy() {
+        let previous = document(&[day("2026-12-02", &[("cli", 100, 1.0)])]);
+        let fresh = document(&[day("2026-12-02", &[("cli", 100, 0.0)])]);
+        let Some(merged) = merge_history(&previous, &fresh) else {
+            return;
+        };
+        assert_eq!(source_tokens(&merged, "2026-12-02", "cli"), (100, 1.0));
+    }
+
+    #[test]
+    fn history_keeps_days_missing_from_the_fresh_collection() {
+        let previous = document(&[day("2026-10-01", &[("cli", 70, 0.7)])]);
+        let fresh = document(&[day("2026-12-03", &[("cli", 5, 0.05)])]);
+        let Some(merged) = merge_history(&previous, &fresh) else {
+            return;
+        };
+        assert_eq!(source_tokens(&merged, "2026-10-01", "cli"), (70, 0.7));
+        assert_eq!(source_tokens(&merged, "2026-12-03", "cli"), (5, 0.05));
+    }
 }
