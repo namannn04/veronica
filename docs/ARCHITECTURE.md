@@ -243,7 +243,7 @@ change, both because freedesktop notifications are not
   freedesktop server hands back a `u32`. The state remembers the last id per
   alert, so a rising threshold updates one banner instead of stacking five.
 
-The runner is `apps/desktop/src-tauri/src/alerts.rs`. It reads Claude's limits
+The runner is `extensions/usage/backend/src/alerts.rs`. It reads Claude's limits
 directly rather than through the gauge collector, because the alerts watch those
 two windows specifically, as Edith's notifier does. While the master switch is off
 it makes no provider request at all, which is why a fresh install is silent and
@@ -366,9 +366,9 @@ extension re-recording what it just placed there.
 
 The history itself is ordinary domain logic in `veronica-core`: deduplication
 that promotes a repeat rather than adding a row, a cap on both entry count and
-entry size, atomic saves, and search. The application reads that history
-directly and copies back through the browser clipboard API, which is permitted
-there because it happens in response to a click in a focused window.
+entry size, atomic saves, and search. The Clipboard extension's backend reads
+that history, and its page copies back through the browser clipboard API, which
+is permitted there because it happens in response to a click in a focused window.
 
 ## Rate limits and credentials
 

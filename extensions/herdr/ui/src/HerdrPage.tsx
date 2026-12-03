@@ -21,7 +21,7 @@ import {
   type Tone,
   Toolbar,
 } from "@veronica/ui";
-import { useClient } from "@veronica/ui/frame";
+import { frameVisibility, useClient } from "@veronica/ui/frame";
 import { startVisiblePolling } from "@veronica/ui/polling";
 import { Copy, ExternalLink, MonitorPlay, RefreshCw, SquareTerminal } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -67,7 +67,7 @@ export function HerdrPage() {
     }
   }, [client]);
 
-  useEffect(() => startVisiblePolling(load, 2000), [load]);
+  useEffect(() => startVisiblePolling(load, 2000, frameVisibility), [load]);
 
   const refresh = async () => {
     setRefreshing(true);

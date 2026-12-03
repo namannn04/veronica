@@ -701,6 +701,21 @@ include_source() {
   exit "$status"
 }
 
+PRICES_URL="https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+
+UNPRICED_DAYS='
+  [ .[].norm[]
+    | select(([ .breakdowns[]
+        | .inputTokens + .outputTokens + .cacheCreationTokens + .cacheReadTokens ] | add // 0) > 0
+      and ([ .breakdowns[].cost ] | add // 0) == 0) ]
+  | length
+'
+
+prices_reachable() {
+  command -v curl >/dev/null 2>&1 || return 0
+  curl -fsS -o /dev/null --max-time 15 -r 0-0 "$PRICES_URL" 2>/dev/null
+}
+
 CCDAILY='
   [ .[] | select(.type == "message" and .usage != null and .timestamp != null)
     | { model: (.model // "unknown"),
@@ -788,6 +803,12 @@ for agent in opencode amp droid codebuff hermes pi goose kilo copilot gemini kim
   fi
   include_source "$agent" "$TMP/$agent.daily.json" "$TMP/$agent.session.json"
 done
+
+UNPRICED=$(jq -s "$UNPRICED_DAYS" "$TMP/manifest.jsonl")
+if [ "$UNPRICED" != "0" ] && ! prices_reachable; then
+  _error "model prices could not be fetched and $UNPRICED collected days came back unpriced; previous data preserved"
+  exit 1
+fi
 
 CCODE_DIR="$HOME/.commandcode/projects"
 if [ -d "$CCODE_DIR" ]; then
