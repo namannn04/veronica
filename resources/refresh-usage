@@ -791,6 +791,12 @@ for agent in opencode amp droid codebuff hermes pi goose kilo copilot gemini kim
   include_source "$agent" "$TMP/$agent.daily.json" "$TMP/$agent.session.json"
 done
 
+UNPRICED=$(jq -s "$UNPRICED_DAYS" "$TMP/manifest.jsonl")
+if [ "$UNPRICED" != "0" ] && ! prices_reachable; then
+  _error "model prices could not be fetched and $UNPRICED collected days came back unpriced; previous data preserved"
+  exit 1
+fi
+
 CCODE_DIR="$HOME/.commandcode/projects"
 if [ -d "$CCODE_DIR" ]; then
   if ! find "$CCODE_DIR" -name '*.jsonl' ! -name '*.checkpoints.jsonl' -exec cat {} + 2>/dev/null |
