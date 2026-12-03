@@ -40,6 +40,8 @@ export interface Dashboard {
   projects: ProjectRollup[];
   activeDays: number;
   sessionCount: number;
+  historyStart: string | null;
+  rangeExceedsHistory: boolean;
 }
 
 export interface UsageView {
