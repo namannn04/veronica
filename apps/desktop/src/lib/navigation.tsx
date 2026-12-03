@@ -75,9 +75,9 @@ export const NAV_GROUPS: NavGroup[] = [
         id: "settings",
         label: "Settings",
         icon: <SettingsIcon />,
-        hint: "Appearance, alerts and shortcuts",
+        hint: "Appearance, presenter and shortcuts",
         keywords:
-          "preferences theme appearance dark light alerts presenter backup shortcuts updates permissions",
+          "preferences theme appearance dark light presenter backup shortcuts updates permissions",
       },
       {
         id: "about",

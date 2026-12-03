@@ -166,7 +166,7 @@ Alerts are off until you ask for them, and while they are off Veronica makes no
 request to any provider on their behalf.
 
 ```bash
-vr config set notifyMaster true   # or Settings › Alerts
+vr config set notifyMaster true   # or Agent Usage › Usage Alerts
 vr usage alerts                   # a dry run: what a poll now would post
 vr alerts test                    # post one banner, to check they arrive
 vr alerts state                   # what the notifier is comparing against
@@ -290,7 +290,7 @@ computer, with no uploads or paid APIs. To open the utility directly, run
 
 ## Ports and Docker
 
-Open **Ports & Docker** in the sidebar or **notch → Tools → Ports & Docker**.
+Open **Ports & Docker** in the sidebar or **notch → Services → Open developer services**.
 The page shows host TCP listeners and bound, unconnected UDP sockets (IPv4 and
 IPv6). Search `3000` to match that exact port, or search a process/container name.
 Readings refresh while the page is open; Refresh also reads both sections.

@@ -40,6 +40,13 @@ vr emoji recents             the emoji you reach for most
 vr system audio list         the per-application mixer, with volumes
 vr system bluetooth          adapters and devices, with their batteries
 vr system ps                 running processes, by CPU or memory
+vr ports list                TCP listeners and bound UDP sockets; stop sends SIGTERM
+vr docker status             the local daemon, containers and published ports
+vr attention status          the active focus timer and the completed focus total
+vr attention history         completed focus sessions, newest first
+vr workspace doctor          check a project without running its code or reading .env
+vr shelf list                the files held on the notch shelf; add, remove, clear
+vr utility qr <text>         a QR code image; image <path> png converts a picture
 vr power lid-awake on --for 30m  keep running with the lid shut for 30 minutes
 vr herdr board               the live agent board, grouped by state
 vr quinjet projects          Quinjet's review workspaces; open prints the command
