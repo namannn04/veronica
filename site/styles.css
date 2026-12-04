@@ -212,7 +212,7 @@ h1 em {
 }
 .hero-copy > .release-line {
   font-size: 0.78rem;
-  color: #777a79;
+  color: #7f8281;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -318,7 +318,7 @@ h1 em {
   height: 27px;
   border: 1px solid rgba(127, 166, 141, 0.2);
   border-radius: 6px;
-  color: #738079;
+  color: #86928c;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -334,7 +334,7 @@ h1 em {
 }
 .app-shell aside > small {
   display: block;
-  color: #668475;
+  color: #718e7f;
   font-size: 0.48rem;
   letter-spacing: 0.12em;
   margin: 14px 7px 5px;
@@ -370,7 +370,7 @@ h1 em {
 .dash-head small {
   font-size: 0.45rem;
   letter-spacing: 0.13em;
-  color: #6e7275;
+  color: #84888a;
 }
 .dash-head h2 {
   font-size: 1.42rem;
@@ -414,7 +414,7 @@ h1 em {
 }
 .quick-row small {
   font-size: 0.45rem;
-  color: #75797c;
+  color: #8a8d90;
 }
 .dash-grid {
   display: grid;
@@ -437,7 +437,7 @@ h1 em {
 }
 .panel-title small {
   font-size: 0.41rem;
-  color: #666b6e;
+  color: #8a8e90;
   letter-spacing: 0.09em;
 }
 .rings {
@@ -488,7 +488,7 @@ h1 em {
   display: flex;
   justify-content: center;
   gap: 15px;
-  color: #777c7d;
+  color: #8a8e8f;
   font-size: 0.44rem;
   margin-top: 7px;
 }
@@ -672,7 +672,7 @@ h1 em {
 }
 .feature-index {
   font: 700 0.68rem var(--mono);
-  color: #696c6d;
+  color: #878a8a;
 }
 .feature-card h3 {
   font-size: 1.55rem;
@@ -739,7 +739,7 @@ h1 em {
 }
 .limit-visual small {
   font-size: 0.6rem;
-  color: #777b7c;
+  color: #868a8b;
   letter-spacing: 0.1em;
 }
 .limit-visual strong {
@@ -798,7 +798,7 @@ h1 em {
 }
 .emoji-search {
   font-size: 0.7rem;
-  color: #6d7b73;
+  color: #7e8b84;
   border: 1px solid rgba(111, 146, 120, 0.18);
   padding: 8px 10px;
   border-radius: 8px;
@@ -806,7 +806,7 @@ h1 em {
 }
 .emoji-pop small {
   font-size: 0.57rem;
-  color: #718079;
+  color: #7d8b84;
   display: block;
   margin-top: 12px;
 }
@@ -821,12 +821,12 @@ h1 em {
   padding-right: max(28px, calc((100vw - 1184px) / 2));
 }
 .privacy-section .section-label {
-  color: #4f2115;
+  color: #3f1b10;
 }
 .privacy-section p {
   font-size: 1.05rem;
   max-width: 720px;
-  color: #54271b;
+  color: #3d1c13;
 }
 .privacy-section ul {
   list-style: none;
@@ -992,7 +992,7 @@ h1 em {
   color: var(--accent);
 }
 .terminal p {
-  color: #686c6e;
+  color: #7e8183;
   font-size: 0.7rem;
   padding: 0 24px 20px;
   margin: 0;
@@ -1004,7 +1004,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 40px;
-  color: #777a7b;
+  color: #808384;
   font-size: 0.78rem;
 }
 footer p {
@@ -1012,6 +1012,8 @@ footer p {
 }
 footer p a {
   color: #b3b0aa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 footer > div {
   display: flex;
