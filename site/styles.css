@@ -67,6 +67,11 @@ button {
   align-items: center;
   gap: 11px;
 }
+.brand img {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
 .brand strong {
   font-size: 1.05rem;
   letter-spacing: -0.02em;
