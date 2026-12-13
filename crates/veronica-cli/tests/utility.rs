@@ -45,6 +45,11 @@ fn inline_qr_and_conversion_return_private_small_previews_and_real_exports() {
     let qr = run(root.path(), &["utility", "qr", "https://example.com/notch"]);
     let artifact = qr["artifact"].as_str().unwrap();
     assert!(Path::new(artifact).exists());
+    let scanned = run(root.path(), &["utility", "scan", artifact]);
+    assert_eq!(
+        scanned["codes"],
+        serde_json::json!(["https://example.com/notch"])
+    );
     assert!(
         std::fs::metadata(qr["preview"].as_str().unwrap())
             .unwrap()

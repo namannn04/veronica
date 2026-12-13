@@ -19,7 +19,10 @@ pub(crate) struct Program {
 
 #[derive(Subcommand)]
 enum Root {
-    #[command(subcommand, about = "Local notch image conversion and QR generation")]
+    #[command(
+        subcommand,
+        about = "Local notch image conversion, QR generation and QR scanning"
+    )]
     Utility(cli::UtilityCommand),
 }
 
@@ -53,9 +56,10 @@ mod tests {
 
     use super::Program;
 
-    const EFFECTS: [(&str, Effect); 2] = [
+    const EFFECTS: [(&str, Effect); 3] = [
         ("utility image", Effect::Write),
         ("utility qr", Effect::Write),
+        ("utility scan", Effect::Read),
     ];
 
     #[test]
