@@ -74,10 +74,15 @@ export class NotchPanel {
             this.showTab('image');
             this._reopenFiles?.('image');
         });
-        this._qrTool = new UtilityPanel('qr', this._cancellable, () => {
-            this.showTab('qr');
-            this._reopenFiles?.('qr');
-        });
+        this._qrTool = new UtilityPanel(
+            'qr',
+            this._cancellable,
+            () => {
+                this.showTab('qr');
+                this._reopenFiles?.('qr');
+            },
+            animate => this._closeMenu?.(animate)
+        );
         this._addPanel('image', this._imageTool.actor);
         this._addPanel('qr', this._qrTool.actor);
         this.actor.connect('key-press-event', (_actor, event) => {

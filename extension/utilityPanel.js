@@ -3,14 +3,18 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
 import { launchNotchTools, runJson, vbox } from './lib.js';
+import { linkTarget, previewText, scanSummary } from './qrScanMath.js';
+import { cancelScreenSelection, cropToPng, selectScreenArea } from './screenScan.js';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 export class UtilityPanel {
-    constructor(kind, parentCancellable, reopen) {
+    constructor(kind, parentCancellable, reopen, closeMenu = null) {
         this.kind = kind;
         this._parent = parentCancellable;
         this._reopen = reopen;
+        this._closeMenu = closeMenu;
         this._generation = 0;
+        this._scanGeneration = 0;
         this._job = null;
         this._path = null;
         this._result = null;
@@ -27,7 +31,7 @@ export class UtilityPanel {
             text:
                 kind === 'image'
                     ? 'PNG, JPG / JPEG or SVG. Everything stays local.'
-                    : 'A direct link. No tracking, no expiry.',
+                    : 'A direct link. No tracking, no expiry. Or scan a QR code on screen.',
             style_class: 'veronica-utility-detail',
         });
         this._status.clutter_text.line_wrap = true;
@@ -57,7 +61,10 @@ export class UtilityPanel {
             });
             this._entry.clutter_text.connect('activate', () => this._generate());
             left.add_child(this._entry);
-            left.add_child(this._button('Generate QR', () => this._generate()));
+            const actions = new St.BoxLayout({ style_class: 'veronica-utility-row' });
+            actions.add_child(this._button('Generate QR', () => this._generate()));
+            actions.add_child(this._button('Scan from screen', () => this._scan()));
+            left.add_child(actions);
         }
         this._preview = new St.Icon({
             icon_name: kind === 'image' ? 'image-x-generic-symbolic' : 'view-grid-symbolic',
@@ -72,6 +79,8 @@ export class UtilityPanel {
         this._exports.add_child(this._button('Download', () => this._save()));
         this._exports.add_child(this._button('Copy image', () => this._copy()));
         this.actor.add_child(this._exports);
+        this._scanResults = vbox({ style_class: 'veronica-utility-scan-results', visible: false });
+        this.actor.add_child(this._scanResults);
     }
     _button(label, action) {
         const button = new St.Button({ label, can_focus: true, style_class: 'veronica-utility-button' });
@@ -89,6 +98,7 @@ export class UtilityPanel {
         this._job?.cancel();
         this._job = new Gio.Cancellable();
         const token = ++this._generation;
+        this._clearScan();
         this._exports.hide();
         this._result = null;
         this._status.text = 'Working locally…';
@@ -149,27 +159,7 @@ export class UtilityPanel {
                     this._error('Clipboard image must be at most 20 MiB.');
                     return;
                 }
-                const root = GLib.build_filenamev([GLib.get_user_cache_dir(), 'veronica', 'notch-input']);
-                GLib.mkdir_with_parents(root, 0o700);
-                const path = GLib.build_filenamev([root, `${GLib.uuid_string_random()}.png`]);
-                const file = Gio.File.new_for_path(path);
-                await new Promise((resolve, reject) =>
-                    file.replace_contents_bytes_async(
-                        bytes,
-                        null,
-                        false,
-                        Gio.FileCreateFlags.PRIVATE,
-                        this._parent,
-                        (source, result) => {
-                            try {
-                                source.replace_contents_finish(result);
-                                resolve();
-                            } catch (error) {
-                                reject(error);
-                            }
-                        }
-                    )
-                );
+                const path = await this._writeInput(bytes);
                 if (!this.actor) {
                     GLib.unlink(path);
                     return;
@@ -184,6 +174,113 @@ export class UtilityPanel {
                 this._error(error);
             }
         });
+    }
+    async _writeInput(bytes) {
+        const root = GLib.build_filenamev([GLib.get_user_cache_dir(), 'veronica', 'notch-input']);
+        GLib.mkdir_with_parents(root, 0o700);
+        const path = GLib.build_filenamev([root, `${GLib.uuid_string_random()}.png`]);
+        const file = Gio.File.new_for_path(path);
+        await new Promise((resolve, reject) =>
+            file.replace_contents_bytes_async(
+                bytes,
+                null,
+                false,
+                Gio.FileCreateFlags.PRIVATE,
+                this._parent,
+                (source, result) => {
+                    try {
+                        source.replace_contents_finish(result);
+                        resolve();
+                    } catch (error) {
+                        reject(error);
+                    }
+                }
+            )
+        );
+        return path;
+    }
+    async _scan() {
+        const token = ++this._scanGeneration;
+        this._generation++;
+        this._job?.cancel();
+        this._job = null;
+        this._closeMenu?.(0);
+        const selection = await selectScreenArea().catch(error => {
+            this._error(error);
+            return null;
+        });
+        if (!this.actor || token !== this._scanGeneration) {
+            return;
+        }
+        if (!selection) {
+            this._reopen?.();
+            return;
+        }
+        let path = null;
+        try {
+            this._status.text = 'Scanning locally…';
+            const bytes = await cropToPng(selection);
+            path = await this._writeInput(bytes);
+            const result = await runJson(['utility', 'scan', path], this._parent, { terminateOnCancel: true });
+            if (!this.actor || token !== this._scanGeneration) {
+                return;
+            }
+            if (result) {
+                this._showScan(result.codes, bytes);
+            } else {
+                this._error('Could not read the selected area.');
+            }
+        } catch (error) {
+            this._error(error);
+        } finally {
+            if (path) {
+                GLib.unlink(path);
+            }
+        }
+        if (this.actor && token === this._scanGeneration) {
+            this._reopen?.();
+        }
+    }
+    _clearScan() {
+        this._scanResults?.destroy_all_children();
+        this._scanResults?.hide();
+    }
+    _showScan(codes, bytes) {
+        const summary = scanSummary(codes);
+        this._exports.hide();
+        this._result = null;
+        this._clearScan();
+        this._status.text = summary.status;
+        this._preview.gicon = Gio.BytesIcon.new(bytes);
+        for (const code of summary.codes) {
+            const row = new St.BoxLayout({
+                style_class: 'veronica-utility-row veronica-utility-scan-row',
+                x_expand: true,
+            });
+            const text = new St.Label({
+                text: previewText(code),
+                style_class: 'veronica-utility-detail veronica-utility-scan-text',
+                x_expand: true,
+                y_align: Clutter.ActorAlign.CENTER,
+            });
+            text.clutter_text.line_wrap = true;
+            row.add_child(text);
+            row.add_child(this._button('Copy', () => this._copyText(code)));
+            const link = linkTarget(code);
+            if (link) {
+                row.add_child(this._button('Open link', () => this._openLink(link)));
+            }
+            this._scanResults.add_child(row);
+        }
+        this._scanResults.visible = summary.codes.length > 0;
+    }
+    _copyText(text) {
+        St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
+        this._status.text = 'Copied to the clipboard.';
+    }
+    _openLink(link) {
+        Gio.AppInfo.launch_default_for_uri(link, global.create_app_launch_context(0, -1));
+        this._closeMenu?.();
     }
     _convert(format) {
         return this._path ? this._run(['image', this._path, format]) : undefined;
@@ -286,12 +383,15 @@ export class UtilityPanel {
     }
     destroy() {
         this.close();
+        this._scanGeneration++;
+        cancelScreenSelection();
         if (this._pastePath) {
             GLib.unlink(this._pastePath);
         }
         this.actor?.destroy();
         this.actor = null;
         this._reopen = null;
+        this._closeMenu = null;
         this._result = null;
     }
 }
