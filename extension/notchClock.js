@@ -81,7 +81,7 @@ export const NotchButton = GObject.registerClass(
             this._notchPanel = new NotchPanel(
                 this._clipboardWatcher,
                 this._cancellable,
-                () => this.menu.close(),
+                animate => this.menu.close(animate),
                 theme => this._applyTheme(theme),
                 this._settings,
                 this._keyboardCleaner,

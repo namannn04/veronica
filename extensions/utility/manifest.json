@@ -3,7 +3,7 @@
   "id": "utility",
   "version": "1.0",
   "title": "Notch Tools",
-  "summary": "Image conversion and QR codes for the notch's tools panel.",
+  "summary": "Image conversion, QR codes and screen QR scanning for the notch's tools panel.",
   "icon": "image",
   "category": "desk",
   "guide": "guide.md",
@@ -24,7 +24,7 @@
   "commands": [
     {
       "name": "utility",
-      "about": "Local notch image conversion and QR generation",
+      "about": "Local notch image conversion, QR generation and QR scanning",
       "json": true,
       "subcommands": [
         {
@@ -55,6 +55,19 @@
               "name": "text",
               "kind": "positional",
               "type": "string",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "scan",
+          "effect": "read",
+          "json": true,
+          "args": [
+            {
+              "name": "path",
+              "kind": "positional",
+              "type": "path",
               "required": true
             }
           ]

@@ -16,6 +16,9 @@ pub(crate) enum UtilityCommand {
     Qr {
         text: String,
     },
+    Scan {
+        path: PathBuf,
+    },
 }
 fn read(path: &Path) -> Result<Vec<u8>> {
     let file = std::fs::File::open(path)?;
@@ -29,15 +32,27 @@ fn read(path: &Path) -> Result<Vec<u8>> {
     );
     Ok(bytes)
 }
+fn scan(path: &Path, output: Output<'_>) -> Result<()> {
+    let codes = image_tools::scan_qr(&image_tools::decode(&read(path)?)?);
+    let value = serde_json::json!({ "codes": codes });
+    output.emit(&value, || {
+        if codes.is_empty() {
+            "No QR code found".to_string()
+        } else {
+            codes.join("\n")
+        }
+    })
+}
 pub(crate) fn run(command: &UtilityCommand, output: Output<'_>) -> Result<()> {
     use std::os::unix::fs::PermissionsExt;
-    let dirs = AppDirectories::current()?;
     let (source, format) = match command {
         UtilityCommand::Image { path, format } => {
             (image_tools::decode(&read(path)?)?, format.as_deref())
         }
         UtilityCommand::Qr { text } => (image_tools::qr_source(text)?, Some("png")),
+        UtilityCommand::Scan { path } => return scan(path, output),
     };
+    let dirs = AppDirectories::current()?;
     let root =
         dirs.cache
             .join("notch-tools")

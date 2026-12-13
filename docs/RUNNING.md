@@ -267,7 +267,7 @@ VERONICA_LOG=debug veronica     # or: VERONICA_LOG=debug vr usage refresh
 
 Logs go to stderr so stdout stays a single JSON document for the CLI.
 
-## Image conversion and link QR codes
+## Image conversion, link QR codes and screen QR scanning
 
 Open **Image** or **QR code** directly in the notch. The Image panel offers
 **Choose image**, **Paste** and **Ctrl+V**, detecting PNG, JPG/JPEG and SVG from
@@ -287,6 +287,15 @@ copy the resulting PNG. QR codes encode the original link directly and have no
 expiry, redirect service or subscription. Processing runs entirely on your
 computer, with no uploads or paid APIs. To open the utility directly, run
 `veronica --notch-tools`.
+
+To read a QR code shown on screen, choose **Scan from screen** in the QR tab.
+The notch closes, the screen freezes and dims, and the pointer becomes a
+crosshair. Drag a rectangle over the code; Escape or a right click cancels. The
+QR tab reopens with the decoded text, a **Copy** button and, for web links,
+**Open link**. Several codes in one area are listed together. Only the selected
+area is captured, inside GNOME Shell and without a portal dialog, and the
+capture is deleted once it is decoded. Small codes and light-on-dark codes are
+read too.
 
 ## Ports and Docker
 

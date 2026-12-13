@@ -46,7 +46,7 @@ vr attention status          the active focus timer and the completed focus tota
 vr attention history         completed focus sessions, newest first
 vr workspace doctor          check a project without running its code or reading .env
 vr shelf list                the files held on the notch shelf; add, remove, clear
-vr utility qr <text>         a QR code image; image <path> png converts a picture
+vr utility qr <text>         a QR code image; scan <path> reads one; image <path> png converts a picture
 vr power lid-awake on --for 30m  keep running with the lid shut for 30 minutes
 vr herdr board               the live agent board, grouped by state
 vr quinjet projects          Quinjet's review workspaces; open prints the command

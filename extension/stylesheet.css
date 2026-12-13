@@ -515,6 +515,32 @@
   padding: 8px;
 }
 
+.veronica-utility-scan-results {
+  spacing: 6px;
+}
+
+.veronica-utility-scan-text {
+  max-width: 400px;
+}
+
+.veronica-scan-shade {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.veronica-scan-frame {
+  border: 2px solid #d97757;
+  background-color: rgba(217, 119, 87, 0.08);
+}
+
+.veronica-scan-hint {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: rgba(18, 17, 21, 0.92);
+  color: #f4f2ef;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 .veronica-utility-entry {
   padding: 6px 12px;
   border-radius: 8px;

@@ -82,6 +82,8 @@
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/notchAnimation.js": "../../../extension/notchAnimation.js",
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/notchPanel.js": "../../../extension/notchPanel.js",
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/utilityPanel.js": "../../../extension/utilityPanel.js",
+          "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/qrScanMath.js": "../../../extension/qrScanMath.js",
+          "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/screenScan.js": "../../../extension/screenScan.js",
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/capsuleMotion.js": "../../../extension/capsuleMotion.js",
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/bannerPresentation.js": "../../../extension/bannerPresentation.js",
           "/usr/share/gnome-shell/extensions/veronica@namannn04.github.io/notchBanners.js": "../../../extension/notchBanners.js",
