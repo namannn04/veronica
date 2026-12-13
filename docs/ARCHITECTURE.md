@@ -190,8 +190,10 @@ risk blend, the zone hysteresis and the budget states. Run `cargo test
 The shell extension's pure logic is tested too, with `cd extension && npm test`.
 Anything testable is kept in a module that imports nothing from `gi://`, so it
 runs under plain node: `procStats.js` holds the procfs arithmetic behind the top
-bar readout, `focusDimMath.js` holds Focus Dim's clamps, and
-`keystrokeLabels.js` holds Keystroke Highlight's label resolution and queue.
+bar readout, `focusDimMath.js` holds Focus Dim's clamps,
+`keystrokeLabels.js` holds Keystroke Highlight's label resolution and queue,
+and `qrScanMath.js` holds the screen QR scanner's selection, crop and link
+rules.
 
 Where a rule is enforced on both sides (Focus Dim's clamps, Keystroke
 Highlight's duration and queue), the Rust and JavaScript tests are written to
