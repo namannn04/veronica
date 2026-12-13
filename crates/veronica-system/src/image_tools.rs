@@ -138,6 +138,73 @@ pub fn qr_source(link: &str) -> Result<Source> {
     })
 }
 
+const SCAN_SIDE: u32 = 480;
+const SCAN_MAX_FACTOR: u32 = 4;
+
+pub fn scan_qr(source: &Source) -> Vec<String> {
+    let flat = flatten_on_white(&source.pixels);
+    let codes = read_either_polarity(&flat);
+    if !codes.is_empty() {
+        return codes;
+    }
+    let side = flat.width().min(flat.height());
+    if side == 0 || side >= SCAN_SIDE {
+        return codes;
+    }
+    let factor = SCAN_SIDE.div_ceil(side).min(SCAN_MAX_FACTOR);
+    let enlarged = image::imageops::resize(
+        &flat,
+        flat.width() * factor,
+        flat.height() * factor,
+        image::imageops::FilterType::Nearest,
+    );
+    read_either_polarity(&enlarged)
+}
+
+fn flatten_on_white(pixels: &DynamicImage) -> image::GrayImage {
+    let rgba = pixels.to_rgba8();
+    image::GrayImage::from_fn(rgba.width(), rgba.height(), |x, y| {
+        let [red, green, blue, alpha] = rgba.get_pixel(x, y).0;
+        let luma = (u32::from(red) * 299 + u32::from(green) * 587 + u32::from(blue) * 114) / 1000;
+        let alpha = u32::from(alpha);
+        let blended = (luma * alpha + 255 * (255 - alpha) + 127) / 255;
+        image::Luma([u8::try_from(blended).unwrap_or(u8::MAX)])
+    })
+}
+
+fn read_either_polarity(image: &image::GrayImage) -> Vec<String> {
+    let codes = read_codes(image, false);
+    if codes.is_empty() {
+        read_codes(image, true)
+    } else {
+        codes
+    }
+}
+
+fn read_codes(image: &image::GrayImage, invert: bool) -> Vec<String> {
+    let width = image.width() as usize;
+    let mut prepared =
+        rqrr::PreparedImage::prepare_from_greyscale(width, image.height() as usize, |x, y| {
+            let value = image.as_raw()[y * width + x];
+            if invert {
+                u8::MAX - value
+            } else {
+                value
+            }
+        });
+    let mut texts: Vec<String> = Vec::new();
+    for grid in prepared.detect_grids() {
+        let mut bytes = Vec::new();
+        if grid.decode_to(&mut bytes).is_ok() {
+            let text = String::from_utf8_lossy(&bytes).into_owned();
+            if !texts.contains(&text) {
+                texts.push(text);
+            }
+        }
+    }
+    texts
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -175,6 +242,54 @@ mod tests {
         )
         .is_err());
         assert!(decode(&vec![0; MAX_BYTES + 1]).is_err());
+    }
+    #[test]
+    fn scans_generated_codes_at_every_size_and_polarity() {
+        let link = "https://example.com/scan?from=notch";
+        let code = qr_source(link).unwrap();
+        assert_eq!(scan_qr(&code), vec![link.to_string()]);
+        let small = Source {
+            pixels: DynamicImage::ImageLuma8(code.pixels.to_luma8()).thumbnail(110, 110),
+            format: "PNG",
+            svg: None,
+        };
+        assert!(small.pixels.width() < SCAN_SIDE);
+        assert_eq!(scan_qr(&small), vec![link.to_string()]);
+        let mut inverted = code.pixels.to_luma8();
+        image::imageops::invert(&mut inverted);
+        let dark = Source {
+            pixels: DynamicImage::ImageLuma8(inverted),
+            format: "PNG",
+            svg: None,
+        };
+        assert_eq!(scan_qr(&dark), vec![link.to_string()]);
+    }
+    #[test]
+    fn scans_a_code_placed_inside_a_larger_screen_area() {
+        let link = "WIFI:T:WPA;S:Veronica;P:secret;;";
+        let code = qr_source(link).unwrap().pixels.to_luma8();
+        let mut screen = image::RgbaImage::from_pixel(900, 600, image::Rgba([40, 44, 52, 255]));
+        let tile = DynamicImage::ImageLuma8(code).to_rgba8();
+        image::imageops::overlay(&mut screen, &tile, 300, 120);
+        let source = Source {
+            pixels: DynamicImage::ImageRgba8(screen),
+            format: "PNG",
+            svg: None,
+        };
+        assert_eq!(scan_qr(&source), vec![link.to_string()]);
+    }
+    #[test]
+    fn scanning_an_area_without_a_code_finds_nothing() {
+        let blank = Source {
+            pixels: DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(
+                64,
+                48,
+                image::Rgba([0, 0, 0, 0]),
+            )),
+            format: "PNG",
+            svg: None,
+        };
+        assert!(scan_qr(&blank).is_empty());
     }
     #[test]
     fn qr_has_quiet_zone_and_renders() {
