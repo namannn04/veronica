@@ -2,6 +2,7 @@ export const TEMPLATES = ['ring', 'meter', 'stat', 'text', 'list', 'nowPlaying',
 export const HIDDEN = '•••';
 const MAX_ACTIVITIES = 4;
 const MAX_ITEMS = 5;
+export const NOTCH_CARDS = new Set(['media/now-playing', 'usage/limits']);
 
 const PRIVATE_CATEGORIES = {
     music: 'musicPrivate',
@@ -40,7 +41,7 @@ export function parseSurfaces(raw) {
 
 export function notchActivities(surfaces) {
     return surfaces
-        .filter(surface => surface.placement === 'notch')
+        .filter(surface => surface.placement === 'notch' && !NOTCH_CARDS.has(`${surface.extension}/${surface.id}`))
         .sort(
             (a, b) =>
                 (b.priority ?? 0) - (a.priority ?? 0) ||

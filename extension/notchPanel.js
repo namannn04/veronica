@@ -13,9 +13,11 @@ import { entryText, recentEntries } from './clipboard.js';
 import { booleanSetting } from './featureSwitch.js';
 import { PowerInhibitors } from './inhibitors.js';
 import { brandIcon, launchApp, launchFileShelf, launchServices, runJson, vbox } from './lib.js';
+import { NowPlayingCard } from './nowPlaying.js';
 import { presenterClick, presenterState } from './presenterGate.js';
 import { SurfaceStrip } from './surfaces.js';
 import { isTheme } from './themes.js';
+import { UsageCard } from './usageCard.js';
 import { UtilityPanel } from './utilityPanel.js';
 
 const TABS = [
@@ -103,6 +105,7 @@ export class NotchPanel {
         this._featureUnsubscribe =
             this._settings?.subscribe(values => {
                 this._applyFeatureSettings(values);
+                this._usage?.setProvider(values.limitsProvider);
                 this._applyTheme(values.appearance);
             }) ?? null;
         this._awakeUnsubscribe = this._settings?.subscribe(values => this._applyAwake(values)) ?? null;
@@ -240,6 +243,7 @@ export class NotchPanel {
             x_expand: true,
         });
 
+        panel.add_child(this._glanceRow());
         this._surfaces = new SurfaceStrip(this._cancellable, () => this._presenterState);
         panel.add_child(this._surfaces.actor);
 
@@ -267,6 +271,44 @@ export class NotchPanel {
         this._presenterUnsubscribe =
             this._settings?.subscribe(values => this._applyPresenter(presenterState(values))) ?? null;
         return panel;
+    }
+
+    _glanceRow() {
+        const glance = new St.BoxLayout({ style_class: 'veronica-glance-row', x_expand: true });
+        const music = new St.Widget({
+            style_class: 'veronica-home-card-wrap',
+            layout_manager: new Clutter.BinLayout(),
+            x_expand: true,
+        });
+        this._nowPlaying = new NowPlayingCard(visible => {
+            if (this._emptyMusic) {
+                this._emptyMusic.visible = !visible;
+            }
+        });
+        music.add_child(this._nowPlaying.actor);
+        this._emptyMusic = vbox({ style_class: 'veronica-card veronica-empty-music', x_expand: true });
+        this._emptyMusic.add_child(new St.Widget({ y_expand: true }));
+        this._emptyMusic.add_child(
+            new St.Icon({
+                icon_name: 'emblem-music-symbolic',
+                style_class: 'veronica-empty-music-icon',
+                x_align: Clutter.ActorAlign.CENTER,
+            })
+        );
+        this._emptyMusic.add_child(
+            new St.Label({
+                text: 'Nothing playing',
+                style_class: 'veronica-empty-music-label',
+                x_align: Clutter.ActorAlign.CENTER,
+            })
+        );
+        this._emptyMusic.add_child(new St.Widget({ y_expand: true }));
+        music.add_child(this._emptyMusic);
+        glance.add_child(music);
+
+        this._usage = new UsageCard();
+        glance.add_child(this._usage.actor);
+        return glance;
     }
 
     _notificationsPanel() {
@@ -772,6 +814,8 @@ export class NotchPanel {
     _applyPresenter(state) {
         this._presenterState = state;
         this._surfaces?.refresh();
+        this._usage?.setPrivate(state.usagePrivate);
+        this._nowPlaying?.setPrivate(state.musicPrivate);
         if (this._presenter) {
             this._presenter.visible = state.enabled;
             this._setToggle(this._presenter, state.active);
@@ -871,7 +915,12 @@ export class NotchPanel {
         }
         this._refreshing = true;
         try {
-            if (this._activeTab === 'clipboard') {
+            if (this._activeTab === 'home') {
+                await Promise.all([
+                    this._usage?.refresh(this._readScope()),
+                    this._nowPlaying?.refresh(this._readScope()),
+                ]);
+            } else if (this._activeTab === 'clipboard') {
                 await this._refreshClipboard();
             } else if (this._activeTab === 'files') {
                 await this._refreshFiles();
@@ -917,6 +966,9 @@ export class NotchPanel {
         this._imageTool = this._qrTool = null;
         this._surfaces?.destroy();
         this._surfaces = null;
+        this._usage?.destroy();
+        this._nowPlaying?.destroy();
+        this._usage = this._nowPlaying = this._emptyMusic = null;
         this._clipboardRows = null;
         this._fileRows = null;
         this._messageList = null;

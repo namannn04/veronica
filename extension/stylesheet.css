@@ -662,6 +662,7 @@
   border-color: rgba(255, 255, 255, 0.1);
 }
 .veronica-shelf-tab,
+.veronica-provider-switch,
 .veronica-shelf-settings,
 .veronica-small-button {
   background-color: rgba(244, 242, 239, 0.05);
@@ -714,6 +715,8 @@
 .veronica-clipboard-copy,
 .veronica-action-label,
 .veronica-clip-row,
+.veronica-now-title,
+.veronica-ring-value,
 .veronica-row-label,
 .veronica-row-value {
   color: #f4f2ef;
@@ -721,6 +724,10 @@
 .veronica-camera-detail,
 .veronica-status-panel-detail,
 .veronica-utility-detail,
+.veronica-now-artist,
+.veronica-ring-caption,
+.veronica-usage-spend,
+.veronica-empty-music-label,
 .veronica-empty,
 .veronica-heading,
 .veronica-dim,
@@ -728,6 +735,9 @@
   color: #c3c2b7;
 }
 .veronica-machine-line,
+.veronica-now-art,
+.veronica-empty-music-icon,
+.veronica-ring-resets,
 .veronica-camera-icon,
 .veronica-status-panel-icon,
 .veronica-file-icon,
@@ -746,6 +756,8 @@
   background-color: #29282d;
 }
 .veronica-shelf-tab:hover,
+.veronica-provider-switch:hover,
+.veronica-now-btn:hover,
 .veronica-shelf-settings:hover,
 .veronica-small-button:hover,
 .veronica-utility-button:hover,
@@ -849,6 +861,7 @@
   border-color: rgba(163, 197, 241, 0.12);
 }
 .veronica-theme-midnight .veronica-shelf-tab,
+.veronica-theme-midnight .veronica-provider-switch,
 .veronica-theme-midnight .veronica-shelf-settings,
 .veronica-theme-midnight .veronica-small-button {
   background-color: rgba(242, 246, 252, 0.05);
@@ -901,6 +914,8 @@
 .veronica-theme-midnight .veronica-clipboard-copy,
 .veronica-theme-midnight .veronica-action-label,
 .veronica-theme-midnight .veronica-clip-row,
+.veronica-theme-midnight .veronica-now-title,
+.veronica-theme-midnight .veronica-ring-value,
 .veronica-theme-midnight .veronica-row-label,
 .veronica-theme-midnight .veronica-row-value {
   color: #f2f6fc;
@@ -908,6 +923,10 @@
 .veronica-theme-midnight .veronica-camera-detail,
 .veronica-theme-midnight .veronica-status-panel-detail,
 .veronica-theme-midnight .veronica-utility-detail,
+.veronica-theme-midnight .veronica-now-artist,
+.veronica-theme-midnight .veronica-ring-caption,
+.veronica-theme-midnight .veronica-usage-spend,
+.veronica-theme-midnight .veronica-empty-music-label,
 .veronica-theme-midnight .veronica-empty,
 .veronica-theme-midnight .veronica-heading,
 .veronica-theme-midnight .veronica-dim,
@@ -915,6 +934,9 @@
   color: #b9c8dc;
 }
 .veronica-theme-midnight .veronica-machine-line,
+.veronica-theme-midnight .veronica-now-art,
+.veronica-theme-midnight .veronica-empty-music-icon,
+.veronica-theme-midnight .veronica-ring-resets,
 .veronica-theme-midnight .veronica-camera-icon,
 .veronica-theme-midnight .veronica-status-panel-icon,
 .veronica-theme-midnight .veronica-file-icon,
@@ -933,6 +955,8 @@
   background-color: #1c2839;
 }
 .veronica-theme-midnight .veronica-shelf-tab:hover,
+.veronica-theme-midnight .veronica-provider-switch:hover,
+.veronica-theme-midnight .veronica-now-btn:hover,
 .veronica-theme-midnight .veronica-shelf-settings:hover,
 .veronica-theme-midnight .veronica-small-button:hover,
 .veronica-theme-midnight .veronica-utility-button:hover,
@@ -1036,6 +1060,7 @@
   border-color: rgba(255, 197, 231, 0.11);
 }
 .veronica-theme-aubergine .veronica-shelf-tab,
+.veronica-theme-aubergine .veronica-provider-switch,
 .veronica-theme-aubergine .veronica-shelf-settings,
 .veronica-theme-aubergine .veronica-small-button {
   background-color: rgba(255, 244, 250, 0.05);
@@ -1088,6 +1113,8 @@
 .veronica-theme-aubergine .veronica-clipboard-copy,
 .veronica-theme-aubergine .veronica-action-label,
 .veronica-theme-aubergine .veronica-clip-row,
+.veronica-theme-aubergine .veronica-now-title,
+.veronica-theme-aubergine .veronica-ring-value,
 .veronica-theme-aubergine .veronica-row-label,
 .veronica-theme-aubergine .veronica-row-value {
   color: #fff4fa;
@@ -1095,6 +1122,10 @@
 .veronica-theme-aubergine .veronica-camera-detail,
 .veronica-theme-aubergine .veronica-status-panel-detail,
 .veronica-theme-aubergine .veronica-utility-detail,
+.veronica-theme-aubergine .veronica-now-artist,
+.veronica-theme-aubergine .veronica-ring-caption,
+.veronica-theme-aubergine .veronica-usage-spend,
+.veronica-theme-aubergine .veronica-empty-music-label,
 .veronica-theme-aubergine .veronica-empty,
 .veronica-theme-aubergine .veronica-heading,
 .veronica-theme-aubergine .veronica-dim,
@@ -1102,6 +1133,9 @@
   color: #d8bacd;
 }
 .veronica-theme-aubergine .veronica-machine-line,
+.veronica-theme-aubergine .veronica-now-art,
+.veronica-theme-aubergine .veronica-empty-music-icon,
+.veronica-theme-aubergine .veronica-ring-resets,
 .veronica-theme-aubergine .veronica-camera-icon,
 .veronica-theme-aubergine .veronica-status-panel-icon,
 .veronica-theme-aubergine .veronica-file-icon,
@@ -1120,6 +1154,8 @@
   background-color: #3a2835;
 }
 .veronica-theme-aubergine .veronica-shelf-tab:hover,
+.veronica-theme-aubergine .veronica-provider-switch:hover,
+.veronica-theme-aubergine .veronica-now-btn:hover,
 .veronica-theme-aubergine .veronica-shelf-settings:hover,
 .veronica-theme-aubergine .veronica-small-button:hover,
 .veronica-theme-aubergine .veronica-utility-button:hover,
@@ -1223,6 +1259,7 @@
   border-color: rgba(190, 239, 215, 0.11);
 }
 .veronica-theme-forest .veronica-shelf-tab,
+.veronica-theme-forest .veronica-provider-switch,
 .veronica-theme-forest .veronica-shelf-settings,
 .veronica-theme-forest .veronica-small-button {
   background-color: rgba(239, 249, 244, 0.05);
@@ -1275,6 +1312,8 @@
 .veronica-theme-forest .veronica-clipboard-copy,
 .veronica-theme-forest .veronica-action-label,
 .veronica-theme-forest .veronica-clip-row,
+.veronica-theme-forest .veronica-now-title,
+.veronica-theme-forest .veronica-ring-value,
 .veronica-theme-forest .veronica-row-label,
 .veronica-theme-forest .veronica-row-value {
   color: #eff9f4;
@@ -1282,6 +1321,10 @@
 .veronica-theme-forest .veronica-camera-detail,
 .veronica-theme-forest .veronica-status-panel-detail,
 .veronica-theme-forest .veronica-utility-detail,
+.veronica-theme-forest .veronica-now-artist,
+.veronica-theme-forest .veronica-ring-caption,
+.veronica-theme-forest .veronica-usage-spend,
+.veronica-theme-forest .veronica-empty-music-label,
 .veronica-theme-forest .veronica-empty,
 .veronica-theme-forest .veronica-heading,
 .veronica-theme-forest .veronica-dim,
@@ -1289,6 +1332,9 @@
   color: #b7d1c4;
 }
 .veronica-theme-forest .veronica-machine-line,
+.veronica-theme-forest .veronica-now-art,
+.veronica-theme-forest .veronica-empty-music-icon,
+.veronica-theme-forest .veronica-ring-resets,
 .veronica-theme-forest .veronica-camera-icon,
 .veronica-theme-forest .veronica-status-panel-icon,
 .veronica-theme-forest .veronica-file-icon,
@@ -1307,6 +1353,8 @@
   background-color: #1f302a;
 }
 .veronica-theme-forest .veronica-shelf-tab:hover,
+.veronica-theme-forest .veronica-provider-switch:hover,
+.veronica-theme-forest .veronica-now-btn:hover,
 .veronica-theme-forest .veronica-shelf-settings:hover,
 .veronica-theme-forest .veronica-small-button:hover,
 .veronica-theme-forest .veronica-utility-button:hover,
@@ -1410,6 +1458,7 @@
   border-color: rgba(216, 222, 233, 0.11);
 }
 .veronica-theme-nord .veronica-shelf-tab,
+.veronica-theme-nord .veronica-provider-switch,
 .veronica-theme-nord .veronica-shelf-settings,
 .veronica-theme-nord .veronica-small-button {
   background-color: rgba(236, 239, 244, 0.05);
@@ -1462,6 +1511,8 @@
 .veronica-theme-nord .veronica-clipboard-copy,
 .veronica-theme-nord .veronica-action-label,
 .veronica-theme-nord .veronica-clip-row,
+.veronica-theme-nord .veronica-now-title,
+.veronica-theme-nord .veronica-ring-value,
 .veronica-theme-nord .veronica-row-label,
 .veronica-theme-nord .veronica-row-value {
   color: #eceff4;
@@ -1469,6 +1520,10 @@
 .veronica-theme-nord .veronica-camera-detail,
 .veronica-theme-nord .veronica-status-panel-detail,
 .veronica-theme-nord .veronica-utility-detail,
+.veronica-theme-nord .veronica-now-artist,
+.veronica-theme-nord .veronica-ring-caption,
+.veronica-theme-nord .veronica-usage-spend,
+.veronica-theme-nord .veronica-empty-music-label,
 .veronica-theme-nord .veronica-empty,
 .veronica-theme-nord .veronica-heading,
 .veronica-theme-nord .veronica-dim,
@@ -1476,6 +1531,9 @@
   color: #d8dee9;
 }
 .veronica-theme-nord .veronica-machine-line,
+.veronica-theme-nord .veronica-now-art,
+.veronica-theme-nord .veronica-empty-music-icon,
+.veronica-theme-nord .veronica-ring-resets,
 .veronica-theme-nord .veronica-camera-icon,
 .veronica-theme-nord .veronica-status-panel-icon,
 .veronica-theme-nord .veronica-file-icon,
@@ -1494,6 +1552,8 @@
   background-color: #444b5a;
 }
 .veronica-theme-nord .veronica-shelf-tab:hover,
+.veronica-theme-nord .veronica-provider-switch:hover,
+.veronica-theme-nord .veronica-now-btn:hover,
 .veronica-theme-nord .veronica-shelf-settings:hover,
 .veronica-theme-nord .veronica-small-button:hover,
 .veronica-theme-nord .veronica-utility-button:hover,
@@ -1597,6 +1657,7 @@
   border-color: rgba(180, 235, 247, 0.11);
 }
 .veronica-theme-ocean .veronica-shelf-tab,
+.veronica-theme-ocean .veronica-provider-switch,
 .veronica-theme-ocean .veronica-shelf-settings,
 .veronica-theme-ocean .veronica-small-button {
   background-color: rgba(232, 251, 255, 0.05);
@@ -1649,6 +1710,8 @@
 .veronica-theme-ocean .veronica-clipboard-copy,
 .veronica-theme-ocean .veronica-action-label,
 .veronica-theme-ocean .veronica-clip-row,
+.veronica-theme-ocean .veronica-now-title,
+.veronica-theme-ocean .veronica-ring-value,
 .veronica-theme-ocean .veronica-row-label,
 .veronica-theme-ocean .veronica-row-value {
   color: #e8fbff;
@@ -1656,6 +1719,10 @@
 .veronica-theme-ocean .veronica-camera-detail,
 .veronica-theme-ocean .veronica-status-panel-detail,
 .veronica-theme-ocean .veronica-utility-detail,
+.veronica-theme-ocean .veronica-now-artist,
+.veronica-theme-ocean .veronica-ring-caption,
+.veronica-theme-ocean .veronica-usage-spend,
+.veronica-theme-ocean .veronica-empty-music-label,
 .veronica-theme-ocean .veronica-empty,
 .veronica-theme-ocean .veronica-heading,
 .veronica-theme-ocean .veronica-dim,
@@ -1663,6 +1730,9 @@
   color: #b0d6de;
 }
 .veronica-theme-ocean .veronica-machine-line,
+.veronica-theme-ocean .veronica-now-art,
+.veronica-theme-ocean .veronica-empty-music-icon,
+.veronica-theme-ocean .veronica-ring-resets,
 .veronica-theme-ocean .veronica-camera-icon,
 .veronica-theme-ocean .veronica-status-panel-icon,
 .veronica-theme-ocean .veronica-file-icon,
@@ -1681,6 +1751,8 @@
   background-color: #183d4a;
 }
 .veronica-theme-ocean .veronica-shelf-tab:hover,
+.veronica-theme-ocean .veronica-provider-switch:hover,
+.veronica-theme-ocean .veronica-now-btn:hover,
 .veronica-theme-ocean .veronica-shelf-settings:hover,
 .veronica-theme-ocean .veronica-small-button:hover,
 .veronica-theme-ocean .veronica-utility-button:hover,
@@ -1784,6 +1856,7 @@
   border-color: rgba(255, 222, 190, 0.11);
 }
 .veronica-theme-ember .veronica-shelf-tab,
+.veronica-theme-ember .veronica-provider-switch,
 .veronica-theme-ember .veronica-shelf-settings,
 .veronica-theme-ember .veronica-small-button {
   background-color: rgba(253, 243, 232, 0.05);
@@ -1836,6 +1909,8 @@
 .veronica-theme-ember .veronica-clipboard-copy,
 .veronica-theme-ember .veronica-action-label,
 .veronica-theme-ember .veronica-clip-row,
+.veronica-theme-ember .veronica-now-title,
+.veronica-theme-ember .veronica-ring-value,
 .veronica-theme-ember .veronica-row-label,
 .veronica-theme-ember .veronica-row-value {
   color: #fdf3e8;
@@ -1843,6 +1918,10 @@
 .veronica-theme-ember .veronica-camera-detail,
 .veronica-theme-ember .veronica-status-panel-detail,
 .veronica-theme-ember .veronica-utility-detail,
+.veronica-theme-ember .veronica-now-artist,
+.veronica-theme-ember .veronica-ring-caption,
+.veronica-theme-ember .veronica-usage-spend,
+.veronica-theme-ember .veronica-empty-music-label,
 .veronica-theme-ember .veronica-empty,
 .veronica-theme-ember .veronica-heading,
 .veronica-theme-ember .veronica-dim,
@@ -1850,6 +1929,9 @@
   color: #dcc6ae;
 }
 .veronica-theme-ember .veronica-machine-line,
+.veronica-theme-ember .veronica-now-art,
+.veronica-theme-ember .veronica-empty-music-icon,
+.veronica-theme-ember .veronica-ring-resets,
 .veronica-theme-ember .veronica-camera-icon,
 .veronica-theme-ember .veronica-status-panel-icon,
 .veronica-theme-ember .veronica-file-icon,
@@ -1868,6 +1950,8 @@
   background-color: #362c24;
 }
 .veronica-theme-ember .veronica-shelf-tab:hover,
+.veronica-theme-ember .veronica-provider-switch:hover,
+.veronica-theme-ember .veronica-now-btn:hover,
 .veronica-theme-ember .veronica-shelf-settings:hover,
 .veronica-theme-ember .veronica-small-button:hover,
 .veronica-theme-ember .veronica-utility-button:hover,
@@ -1971,6 +2055,7 @@
   border-color: rgba(255, 255, 255, 0.14);
 }
 .veronica-theme-carbon .veronica-shelf-tab,
+.veronica-theme-carbon .veronica-provider-switch,
 .veronica-theme-carbon .veronica-shelf-settings,
 .veronica-theme-carbon .veronica-small-button {
   background-color: rgba(255, 255, 255, 0.05);
@@ -2023,6 +2108,8 @@
 .veronica-theme-carbon .veronica-clipboard-copy,
 .veronica-theme-carbon .veronica-action-label,
 .veronica-theme-carbon .veronica-clip-row,
+.veronica-theme-carbon .veronica-now-title,
+.veronica-theme-carbon .veronica-ring-value,
 .veronica-theme-carbon .veronica-row-label,
 .veronica-theme-carbon .veronica-row-value {
   color: #ffffff;
@@ -2030,6 +2117,10 @@
 .veronica-theme-carbon .veronica-camera-detail,
 .veronica-theme-carbon .veronica-status-panel-detail,
 .veronica-theme-carbon .veronica-utility-detail,
+.veronica-theme-carbon .veronica-now-artist,
+.veronica-theme-carbon .veronica-ring-caption,
+.veronica-theme-carbon .veronica-usage-spend,
+.veronica-theme-carbon .veronica-empty-music-label,
 .veronica-theme-carbon .veronica-empty,
 .veronica-theme-carbon .veronica-heading,
 .veronica-theme-carbon .veronica-dim,
@@ -2037,6 +2128,9 @@
   color: #c9c9c9;
 }
 .veronica-theme-carbon .veronica-machine-line,
+.veronica-theme-carbon .veronica-now-art,
+.veronica-theme-carbon .veronica-empty-music-icon,
+.veronica-theme-carbon .veronica-ring-resets,
 .veronica-theme-carbon .veronica-camera-icon,
 .veronica-theme-carbon .veronica-status-panel-icon,
 .veronica-theme-carbon .veronica-file-icon,
@@ -2055,6 +2149,8 @@
   background-color: #1f1f1f;
 }
 .veronica-theme-carbon .veronica-shelf-tab:hover,
+.veronica-theme-carbon .veronica-provider-switch:hover,
+.veronica-theme-carbon .veronica-now-btn:hover,
 .veronica-theme-carbon .veronica-shelf-settings:hover,
 .veronica-theme-carbon .veronica-small-button:hover,
 .veronica-theme-carbon .veronica-utility-button:hover,
@@ -2158,6 +2254,7 @@
   border-color: rgba(11, 11, 11, 0.1);
 }
 .veronica-theme-light .veronica-shelf-tab,
+.veronica-theme-light .veronica-provider-switch,
 .veronica-theme-light .veronica-shelf-settings,
 .veronica-theme-light .veronica-small-button {
   background-color: rgba(11, 11, 11, 0.05);
@@ -2210,6 +2307,8 @@
 .veronica-theme-light .veronica-clipboard-copy,
 .veronica-theme-light .veronica-action-label,
 .veronica-theme-light .veronica-clip-row,
+.veronica-theme-light .veronica-now-title,
+.veronica-theme-light .veronica-ring-value,
 .veronica-theme-light .veronica-row-label,
 .veronica-theme-light .veronica-row-value {
   color: #0b0b0b;
@@ -2217,6 +2316,10 @@
 .veronica-theme-light .veronica-camera-detail,
 .veronica-theme-light .veronica-status-panel-detail,
 .veronica-theme-light .veronica-utility-detail,
+.veronica-theme-light .veronica-now-artist,
+.veronica-theme-light .veronica-ring-caption,
+.veronica-theme-light .veronica-usage-spend,
+.veronica-theme-light .veronica-empty-music-label,
 .veronica-theme-light .veronica-empty,
 .veronica-theme-light .veronica-heading,
 .veronica-theme-light .veronica-dim,
@@ -2224,6 +2327,9 @@
   color: #52514e;
 }
 .veronica-theme-light .veronica-machine-line,
+.veronica-theme-light .veronica-now-art,
+.veronica-theme-light .veronica-empty-music-icon,
+.veronica-theme-light .veronica-ring-resets,
 .veronica-theme-light .veronica-camera-icon,
 .veronica-theme-light .veronica-status-panel-icon,
 .veronica-theme-light .veronica-file-icon,
@@ -2242,6 +2348,8 @@
   background-color: #f3f3f3;
 }
 .veronica-theme-light .veronica-shelf-tab:hover,
+.veronica-theme-light .veronica-provider-switch:hover,
+.veronica-theme-light .veronica-now-btn:hover,
 .veronica-theme-light .veronica-shelf-settings:hover,
 .veronica-theme-light .veronica-small-button:hover,
 .veronica-theme-light .veronica-utility-button:hover,
@@ -2345,6 +2453,7 @@
   border-color: rgba(43, 33, 24, 0.11);
 }
 .veronica-theme-sandstone .veronica-shelf-tab,
+.veronica-theme-sandstone .veronica-provider-switch,
 .veronica-theme-sandstone .veronica-shelf-settings,
 .veronica-theme-sandstone .veronica-small-button {
   background-color: rgba(43, 33, 24, 0.05);
@@ -2397,6 +2506,8 @@
 .veronica-theme-sandstone .veronica-clipboard-copy,
 .veronica-theme-sandstone .veronica-action-label,
 .veronica-theme-sandstone .veronica-clip-row,
+.veronica-theme-sandstone .veronica-now-title,
+.veronica-theme-sandstone .veronica-ring-value,
 .veronica-theme-sandstone .veronica-row-label,
 .veronica-theme-sandstone .veronica-row-value {
   color: #2b2118;
@@ -2404,6 +2515,10 @@
 .veronica-theme-sandstone .veronica-camera-detail,
 .veronica-theme-sandstone .veronica-status-panel-detail,
 .veronica-theme-sandstone .veronica-utility-detail,
+.veronica-theme-sandstone .veronica-now-artist,
+.veronica-theme-sandstone .veronica-ring-caption,
+.veronica-theme-sandstone .veronica-usage-spend,
+.veronica-theme-sandstone .veronica-empty-music-label,
 .veronica-theme-sandstone .veronica-empty,
 .veronica-theme-sandstone .veronica-heading,
 .veronica-theme-sandstone .veronica-dim,
@@ -2411,6 +2526,9 @@
   color: #5f5044;
 }
 .veronica-theme-sandstone .veronica-machine-line,
+.veronica-theme-sandstone .veronica-now-art,
+.veronica-theme-sandstone .veronica-empty-music-icon,
+.veronica-theme-sandstone .veronica-ring-resets,
 .veronica-theme-sandstone .veronica-camera-icon,
 .veronica-theme-sandstone .veronica-status-panel-icon,
 .veronica-theme-sandstone .veronica-file-icon,
@@ -2429,6 +2547,8 @@
   background-color: #f4efe8;
 }
 .veronica-theme-sandstone .veronica-shelf-tab:hover,
+.veronica-theme-sandstone .veronica-provider-switch:hover,
+.veronica-theme-sandstone .veronica-now-btn:hover,
 .veronica-theme-sandstone .veronica-shelf-settings:hover,
 .veronica-theme-sandstone .veronica-small-button:hover,
 .veronica-theme-sandstone .veronica-utility-button:hover,
@@ -2532,6 +2652,7 @@
   border-color: rgba(16, 22, 31, 0.1);
 }
 .veronica-theme-mist .veronica-shelf-tab,
+.veronica-theme-mist .veronica-provider-switch,
 .veronica-theme-mist .veronica-shelf-settings,
 .veronica-theme-mist .veronica-small-button {
   background-color: rgba(16, 22, 31, 0.05);
@@ -2584,6 +2705,8 @@
 .veronica-theme-mist .veronica-clipboard-copy,
 .veronica-theme-mist .veronica-action-label,
 .veronica-theme-mist .veronica-clip-row,
+.veronica-theme-mist .veronica-now-title,
+.veronica-theme-mist .veronica-ring-value,
 .veronica-theme-mist .veronica-row-label,
 .veronica-theme-mist .veronica-row-value {
   color: #10161f;
@@ -2591,6 +2714,10 @@
 .veronica-theme-mist .veronica-camera-detail,
 .veronica-theme-mist .veronica-status-panel-detail,
 .veronica-theme-mist .veronica-utility-detail,
+.veronica-theme-mist .veronica-now-artist,
+.veronica-theme-mist .veronica-ring-caption,
+.veronica-theme-mist .veronica-usage-spend,
+.veronica-theme-mist .veronica-empty-music-label,
 .veronica-theme-mist .veronica-empty,
 .veronica-theme-mist .veronica-heading,
 .veronica-theme-mist .veronica-dim,
@@ -2598,6 +2725,9 @@
   color: #4a5666;
 }
 .veronica-theme-mist .veronica-machine-line,
+.veronica-theme-mist .veronica-now-art,
+.veronica-theme-mist .veronica-empty-music-icon,
+.veronica-theme-mist .veronica-ring-resets,
 .veronica-theme-mist .veronica-camera-icon,
 .veronica-theme-mist .veronica-status-panel-icon,
 .veronica-theme-mist .veronica-file-icon,
@@ -2616,6 +2746,8 @@
   background-color: #f3f3f4;
 }
 .veronica-theme-mist .veronica-shelf-tab:hover,
+.veronica-theme-mist .veronica-provider-switch:hover,
+.veronica-theme-mist .veronica-now-btn:hover,
 .veronica-theme-mist .veronica-shelf-settings:hover,
 .veronica-theme-mist .veronica-small-button:hover,
 .veronica-theme-mist .veronica-utility-button:hover,
@@ -2719,6 +2851,7 @@
   border-color: rgba(0, 0, 0, 0.34);
 }
 .veronica-theme-paper .veronica-shelf-tab,
+.veronica-theme-paper .veronica-provider-switch,
 .veronica-theme-paper .veronica-shelf-settings,
 .veronica-theme-paper .veronica-small-button {
   background-color: rgba(0, 0, 0, 0.05);
@@ -2771,6 +2904,8 @@
 .veronica-theme-paper .veronica-clipboard-copy,
 .veronica-theme-paper .veronica-action-label,
 .veronica-theme-paper .veronica-clip-row,
+.veronica-theme-paper .veronica-now-title,
+.veronica-theme-paper .veronica-ring-value,
 .veronica-theme-paper .veronica-row-label,
 .veronica-theme-paper .veronica-row-value {
   color: #000000;
@@ -2778,6 +2913,10 @@
 .veronica-theme-paper .veronica-camera-detail,
 .veronica-theme-paper .veronica-status-panel-detail,
 .veronica-theme-paper .veronica-utility-detail,
+.veronica-theme-paper .veronica-now-artist,
+.veronica-theme-paper .veronica-ring-caption,
+.veronica-theme-paper .veronica-usage-spend,
+.veronica-theme-paper .veronica-empty-music-label,
 .veronica-theme-paper .veronica-empty,
 .veronica-theme-paper .veronica-heading,
 .veronica-theme-paper .veronica-dim,
@@ -2785,6 +2924,9 @@
   color: #262626;
 }
 .veronica-theme-paper .veronica-machine-line,
+.veronica-theme-paper .veronica-now-art,
+.veronica-theme-paper .veronica-empty-music-icon,
+.veronica-theme-paper .veronica-ring-resets,
 .veronica-theme-paper .veronica-camera-icon,
 .veronica-theme-paper .veronica-status-panel-icon,
 .veronica-theme-paper .veronica-file-icon,
@@ -2803,6 +2945,8 @@
   background-color: #f2f2f2;
 }
 .veronica-theme-paper .veronica-shelf-tab:hover,
+.veronica-theme-paper .veronica-provider-switch:hover,
+.veronica-theme-paper .veronica-now-btn:hover,
 .veronica-theme-paper .veronica-shelf-settings:hover,
 .veronica-theme-paper .veronica-small-button:hover,
 .veronica-theme-paper .veronica-utility-button:hover,
@@ -2867,4 +3011,116 @@
 }
 .veronica-theme-paper .veronica-camera-preview-button.veronica-camera-secondary:focus {
   border-color: rgba(154, 52, 18, 0.75);
+}
+
+.veronica-glance-row {
+  spacing: 8px;
+}
+
+.veronica-shelf-home .veronica-now-playing,
+.veronica-shelf-home .veronica-empty-music,
+.veronica-shelf-home .veronica-usage-card {
+  height: 132px;
+}
+
+.veronica-now-playing {
+  spacing: 8px;
+}
+
+.veronica-now-track {
+  spacing: 10px;
+}
+
+.veronica-now-art {
+  icon-size: 2.6em;
+}
+
+.veronica-now-text {
+  spacing: 2px;
+}
+
+.veronica-now-title {
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+.veronica-now-artist {
+  font-size: 0.85em;
+}
+
+.veronica-now-controls {
+  spacing: 14px;
+}
+
+.veronica-now-btn {
+  padding: 6px;
+  border-radius: 999px;
+}
+
+.veronica-now-icon {
+  icon-size: 1.1em;
+}
+
+.veronica-empty-music {
+  spacing: 5px;
+}
+
+.veronica-empty-music-icon {
+  icon-size: 28px;
+}
+
+.veronica-empty-music-label {
+  font-size: 12px;
+}
+
+.veronica-usage-card {
+  spacing: 6px;
+}
+
+.veronica-shelf-home .veronica-usage-card {
+  width: 310px;
+}
+
+.veronica-usage-toolbar {
+  height: 18px;
+}
+
+.veronica-provider-switch {
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.veronica-provider-label {
+  font-size: 9.5px;
+  font-weight: 650;
+}
+
+.veronica-rings {
+  spacing: 20px;
+}
+
+.veronica-ring-wrap {
+  spacing: 4px;
+}
+
+.veronica-ring-value {
+  font-weight: bold;
+  font-size: 0.85em;
+  font-feature-settings: "tnum";
+}
+
+.veronica-ring-caption {
+  font-size: 0.75em;
+}
+
+.veronica-ring-resets {
+  font-size: 0.7em;
+  font-feature-settings: "tnum";
+}
+
+.veronica-usage-spend {
+  font-size: 0.78em;
+  text-align: center;
 }

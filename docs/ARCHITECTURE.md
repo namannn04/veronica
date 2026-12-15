@@ -192,8 +192,10 @@ Anything testable is kept in a module that imports nothing from `gi://`, so it
 runs under plain node: `procStats.js` holds the procfs arithmetic behind the top
 bar readout, `focusDimMath.js` holds Focus Dim's clamps,
 `keystrokeLabels.js` holds Keystroke Highlight's label resolution and queue,
-and `qrScanMath.js` holds the screen QR scanner's selection, crop and link
-rules.
+`qrScanMath.js` holds the screen QR scanner's selection, crop and link
+rules, and `homeCardsModel.js` turns `vr usage` and `vr media` answers into the
+notch Home's usage rings, spend line and Now Playing card. Those two cards
+read live each time Home opens, so they stay current while the app is closed.
 
 Where a rule is enforced on both sides (Focus Dim's clamps, Keystroke
 Highlight's duration and queue), the Rust and JavaScript tests are written to

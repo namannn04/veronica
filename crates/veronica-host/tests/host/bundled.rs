@@ -167,7 +167,9 @@ fn legacy_toggles_map_to_their_extension_ids() {
             { "id": "color", "version": "1.0.1", "sha256": "00", "size": 1 },
             { "id": "media", "version": "1.0.1", "sha256": "00", "size": 1 },
             { "id": "clipboard", "version": "1.0.1", "sha256": "00", "size": 1 },
-            { "id": "audit", "version": "1.0.1", "sha256": "00", "size": 1 }
+            { "id": "audit", "version": "1.0.1", "sha256": "00", "size": 1 },
+            { "id": "shelf", "version": "1.0.1", "sha256": "00", "size": 1 },
+            { "id": "utility", "version": "1.0.1", "sha256": "00", "size": 1 }
         ] })
         .to_string(),
     )
@@ -179,13 +181,25 @@ fn legacy_toggles_map_to_their_extension_ids() {
     settings.set("clipboardEnabled", json!(false));
     assert_eq!(
         bundled.wanted(&settings),
-        BTreeSet::from(["color".to_string()])
+        ids(&["color", "media", "shelf", "utility"])
     );
     settings.set("tabSEOAuditEnabled", json!(true));
     assert_eq!(
         bundled.wanted(&settings),
-        BTreeSet::from(["audit".to_string(), "color".to_string()])
+        ids(&["audit", "color", "media", "shelf", "utility"])
     );
+    settings.set("tabMusicEnabled", json!(false));
+    assert_eq!(
+        bundled.wanted(&settings),
+        ids(&["audit", "color", "shelf", "utility"])
+    );
+    settings.set("profile", json!("developer"));
+    assert!(bundled.wanted(&settings).contains("audit"));
+    assert!(!bundled.wanted(&settings).contains("shelf"));
+}
+
+fn ids(names: &[&str]) -> BTreeSet<String> {
+    names.iter().map(ToString::to_string).collect()
 }
 
 #[test]
