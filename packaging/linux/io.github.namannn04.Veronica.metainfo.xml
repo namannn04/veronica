@@ -32,6 +32,9 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.29" date="2026-12-15">
+      <description><p>The notch Home shows the Now Playing card with its controls and the Session and Week usage rings again, read live each time Home opens, so they stay current while the app is closed. Upgrading from 0.1.26 now installs the Files, image, QR and music extensions the notch relies on.</p></description>
+    </release>
     <release version="0.1.28" date="2026-12-13">
       <description><p>The notch QR tab can scan a QR code shown on screen: choose Scan from screen, drag over the code, and copy its text or open its link. Only the selected area is captured, inside GNOME Shell, and decoding runs locally. Small and light-on-dark codes are read too.</p></description>
     </release>
