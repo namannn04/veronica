@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { actionArgs, HIDDEN, notchActivities, parseSurfaces, surfaceView } from './surfaceModel.js';
+import { actionArgs, HIDDEN, NOTCH_CARDS, notchActivities, parseSurfaces, surfaceView } from './surfaceModel.js';
 
 const surface = (id, template, state, extra = {}) => ({
     extension: 'media',
@@ -32,6 +32,19 @@ test('the notch shows its activities by priority, at most four', () => {
         notchActivities(list).map(item => item.id),
         ['high', 'low', 'd', 'e']
     );
+});
+
+test('surfaces the notch draws as its own Home cards stay out of the strip', () => {
+    const list = [
+        surface('now-playing', 'nowPlaying', { title: 'Song' }, { priority: 50 }),
+        surface('limits', 'ring', { value: 0.1 }, { extension: 'usage' }),
+        surface('other', 'text', { text: 'kept' }),
+    ];
+    assert.deepEqual(
+        notchActivities(list).map(item => item.id),
+        ['other']
+    );
+    assert.equal(NOTCH_CARDS.size, 2);
 });
 
 test('every template turns into rows the notch can draw', () => {

@@ -3,6 +3,8 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
 
+export { band, countdown, money } from './formatting.js';
+
 const DesktopAppInfo = await import('gi://GioUnix')
     .then(module => module.default.DesktopAppInfo)
     .catch(() => Gio.DesktopAppInfo);
@@ -155,11 +157,6 @@ export function launchNotchTools() {
     Gio.Subprocess.new(['veronica', '--notch-tools'], Gio.SubprocessFlags.NONE);
 }
 
-export function money(value) {
-    const amount = Number.isFinite(value) ? value : 0;
-    return `$${amount.toFixed(2)}`;
-}
-
 export function tokens(value) {
     const units = [
         [1e12, 'T'],
@@ -186,16 +183,6 @@ export function tokens(value) {
 
 export function percent(value) {
     return `${Math.round(Number.isFinite(value) ? value : 0)}%`;
-}
-
-export function band(value) {
-    if (value >= 85) {
-        return 'critical';
-    }
-    if (value >= 60) {
-        return 'warning';
-    }
-    return 'good';
 }
 
 const BOX_HAS_ORIENTATION = 'orientation' in St.BoxLayout.prototype;
@@ -275,25 +262,6 @@ export function textRow(labelText, valueText, dim = false) {
 
 export function emptyLabel(text) {
     return new St.Label({ text, style_class: 'veronica-empty' });
-}
-
-export function countdown(seconds) {
-    if (!Number.isFinite(seconds) || seconds <= 0) {
-        return 'now';
-    }
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    if (days > 0) {
-        return `${days}d ${hours}h`;
-    }
-    if (hours > 0) {
-        return `${hours}h ${minutes}m`;
-    }
-    if (minutes > 0) {
-        return `${minutes}m`;
-    }
-    return `${Math.floor(seconds)}s`;
 }
 
 export function launchServices() {
