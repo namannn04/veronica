@@ -257,6 +257,8 @@ pub const LEGACY_TOGGLES: &[LegacyToggle] = &[
     },
 ];
 
+pub const NOTCH_EXTENSIONS: &[&str] = &["shelf", "utility", "media"];
+
 pub fn successor(id: &str) -> Option<&'static str> {
     LEGACY_TOGGLES
         .iter()

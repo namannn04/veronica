@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use anyhow::{bail, ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use veronica_core::extensions::{ENTRIES, LEGACY_TOGGLES};
+use veronica_core::extensions::{ENTRIES, LEGACY_TOGGLES, NOTCH_EXTENSIONS};
 use veronica_core::fsutil::write_atomic;
 use veronica_core::packaging::Packaging;
 use veronica_core::settings::Settings;
@@ -226,12 +226,26 @@ impl Bundled {
             })
             .map(|(_, _, id)| *id)
             .collect();
+        let notch: BTreeSet<&str> = if legacy_user && profile.is_none() {
+            NOTCH_EXTENSIONS
+                .iter()
+                .copied()
+                .filter(|wanted| {
+                    !switches.iter().any(|(key, _, id)| {
+                        id == wanted && settings.get(key) == Some(&Value::Bool(false))
+                    })
+                })
+                .collect()
+        } else {
+            BTreeSet::new()
+        };
         self.index
             .extensions
             .iter()
             .filter(|package| {
                 profile.is_some_and(|profile| package.profiles.contains(&profile))
                     || toggled.contains(package.id.as_str())
+                    || notch.contains(package.id.as_str())
             })
             .map(|package| package.id.clone())
             .collect()
