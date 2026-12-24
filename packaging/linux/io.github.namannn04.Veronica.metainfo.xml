@@ -32,6 +32,9 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.30" date="2026-12-24">
+      <description><p>Clipboard and emoji shortcuts open separate picker windows from the background app. GNOME can place them near the focused text box and keep the window within the screen. Selecting a clipboard entry copies it and dismisses the picker or notch.</p></description>
+    </release>
     <release version="0.1.29" date="2026-12-15">
       <description><p>The notch Home shows the Now Playing card with its controls and the Session and Week usage rings again, read live each time Home opens, so they stay current while the app is closed. Upgrading from 0.1.26 now installs the Files, image, QR and music extensions the notch relies on.</p></description>
     </release>
