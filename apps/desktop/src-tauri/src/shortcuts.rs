@@ -3,12 +3,16 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut};
-use veronica_core::Settings;
+use veronica_core::{SessionKind, Settings};
 use veronica_host::registry::Origin;
 use veronica_host::shortcuts::{self, Planned, State, CLEAN_KEYS, SHOW};
+use veronica_system::selection::{SHELL_ACTION_BUS, SHELL_ACTION_INTERFACE, SHELL_ACTION_PATH};
 
 use crate::state::AppState;
-use crate::{commands, emoji_picker, main_window};
+use crate::{
+    commands, main_window,
+    picker::{self, Picker},
+};
 
 pub(crate) const UPDATED: &str = "shortcuts-updated";
 const EMOJI: &str = "emoji";
@@ -55,9 +59,17 @@ pub(crate) fn sync(app: &AppHandle, settings: &Settings) {
         tracing::warn!(target: "veronica", "cannot read extension shortcuts: {error:#}");
         shortcuts::plan(shortcuts::host_shortcuts(), settings)
     });
+    let state = app.state::<Shortcuts>();
+    let shell_pickers = uses_shell_pickers(app);
+    if shell_pickers {
+        for entry in &mut planned {
+            if entry.state == State::Active && picker_for(&entry.declared.key()).is_some() {
+                entry.state = State::Unavailable;
+            }
+        }
+    }
     let wanted = wanted(&mut planned);
     let manager = app.global_shortcut();
-    let state = app.state::<Shortcuts>();
     let mut registered = lock(&state.registered);
     registered.retain(|id, entry| {
         if wanted.contains_key(id) {
@@ -85,14 +97,111 @@ pub(crate) fn sync(app: &AppHandle, settings: &Settings) {
         registered.insert(id, planned[index].clone());
     }
     drop(registered);
-    *lock(&state.plan) = planned;
+    let mut plan = lock(&state.plan);
+    for entry in &mut planned {
+        if shell_pickers
+            && entry.state == State::Unavailable
+            && picker_for(&entry.declared.key()).is_some()
+            && plan.iter().any(|previous| {
+                previous.state == State::Active
+                    && previous.declared.key() == entry.declared.key()
+                    && previous.binding == entry.binding
+            })
+        {
+            entry.state = State::Active;
+        }
+    }
+    *plan = planned;
+    drop(plan);
     let _ = app.emit(UPDATED, ());
 }
 
-fn show_route(app: &AppHandle, route: &str) {
-    if let Err(error) = main_window::show(app, Some(route)) {
-        tracing::warn!(target: "veronica", "cannot open {route}: {error:#}");
+fn picker_for(key: &str) -> Option<Picker> {
+    match key {
+        "emoji/open" => Some(Picker::Emoji),
+        "clipboard/open" => Some(Picker::Clipboard),
+        _ => None,
     }
+}
+
+fn shell_bindings(plan: &[Planned]) -> HashMap<String, String> {
+    plan.iter()
+        .filter(|entry| matches!(entry.state, State::Active | State::Unavailable))
+        .filter_map(|entry| {
+            let key = entry.declared.key();
+            picker_for(&key)?;
+            Some((key, entry.binding.clone()?))
+        })
+        .collect()
+}
+
+pub(crate) fn open_shell_picker(app: &AppHandle, key: &str, binding: &str) {
+    let Some(picker) = picker_for(key) else {
+        return;
+    };
+    if uses_shell_pickers(app)
+        && lock(&app.state::<Shortcuts>().plan).iter().any(|entry| {
+            entry.declared.key() == key
+                && entry.state == State::Active
+                && entry.binding.as_deref() == Some(binding)
+        })
+    {
+        picker::open(app, picker);
+    }
+}
+
+pub(crate) async fn sync_shell(app: &AppHandle) {
+    if !uses_shell_pickers(app) {
+        return;
+    }
+    let state = app.state::<Shortcuts>();
+    let bindings = shell_bindings(&lock(&state.plan));
+    let active = tokio::time::timeout(std::time::Duration::from_secs(1), register_shell(&bindings))
+        .await
+        .ok()
+        .and_then(Result::ok)
+        .unwrap_or_default();
+    let mut plan = lock(&state.plan);
+    if shell_bindings(&plan) != bindings {
+        return;
+    }
+    let mut changed = false;
+    for entry in &mut *plan {
+        let key = entry.declared.key();
+        if bindings.contains_key(&key) {
+            let status = if active.contains(&key) {
+                State::Active
+            } else {
+                State::Unavailable
+            };
+            changed |= entry.state != status;
+            entry.state = status;
+        }
+    }
+    drop(plan);
+    if changed {
+        let _ = app.emit(UPDATED, ());
+    }
+}
+
+fn uses_shell_pickers(app: &AppHandle) -> bool {
+    let state = app.state::<AppState>();
+    let session = lock(&state.session);
+    session.is_gnome && session.kind == SessionKind::Wayland
+}
+
+async fn register_shell(bindings: &HashMap<String, String>) -> zbus::Result<Vec<String>> {
+    let connection = zbus::Connection::session().await?;
+    let reply = connection
+        .call_method(
+            Some(SHELL_ACTION_BUS),
+            SHELL_ACTION_PATH,
+            Some(SHELL_ACTION_INTERFACE),
+            "SetPickerShortcuts",
+            &(bindings,),
+        )
+        .await?;
+    reply.body().deserialize()
 }
 
 fn shell_method(method: &'static str) {
@@ -105,14 +214,7 @@ fn shell_method(method: &'static str) {
 
 fn built_in(app: &AppHandle, extension: &str) {
     match extension {
-        "clipboard" => {
-            let handle = app.clone();
-            tauri::async_runtime::spawn(async move {
-                if commands::call_shell_method("ShowClipboard").await.is_err() {
-                    show_route(&handle, "ext:clipboard/main");
-                }
-            });
-        }
+        "clipboard" => picker::open(app, Picker::Clipboard),
         "micMute" => {
             let handle = app.clone();
             tauri::async_runtime::spawn(async move {
@@ -144,9 +246,7 @@ fn host(app: &AppHandle, id: &str) {
 
 fn extension(app: &AppHandle, planned: Planned) {
     if planned.declared.owner == EMOJI && planned.declared.id == EMOJI_PICKER {
-        if let Err(error) = emoji_picker::show(app) {
-            tracing::warn!(target: "veronica", "cannot open the emoji picker: {error:#}");
-        }
+        picker::open(app, Picker::Emoji);
         return;
     }
     let host = std::sync::Arc::clone(&app.state::<AppState>().extensions);

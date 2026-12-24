@@ -1,9 +1,11 @@
+mod clipboard_picker;
 mod emoji;
 mod legacy;
 mod maintenance;
 mod shortcuts;
 mod system;
 
+pub(crate) use clipboard_picker::*;
 pub(crate) use emoji::*;
 pub(crate) use legacy::*;
 pub(crate) use maintenance::*;

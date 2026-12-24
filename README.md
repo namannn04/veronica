@@ -74,6 +74,12 @@ Global shortcuts: `Ctrl+Alt+V` opens Veronica, `Ctrl+Alt+B` clipboard,
 `Ctrl+K` searches every page. Extensions can add their own, and Settings,
 Shortcuts lists every one with a way to change or turn it off.
 
+Clipboard and emoji shortcuts open separate windows while Veronica runs in
+the background, including when launched at login. On GNOME, enable the
+Veronica Shell extension for Wayland shortcuts and placement near the text
+field when the focused app exposes it. Otherwise, the picker opens centered.
+Choose a clipboard entry to copy it and close the picker or the notch.
+
 ## Extensions
 
 Extensions are separate packages that Veronica installs, verifies and updates

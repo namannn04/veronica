@@ -35,6 +35,8 @@
     "allow-emoji-search",
     "allow-emoji-recents",
     "allow-emoji-copy",
+    "allow-clipboard-picker-list",
+    "allow-clipboard-picker-copy",
     "allow-presenter-state",
     "allow-presenter-set",
     "allow-notifications-list",

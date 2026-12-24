@@ -1,11 +1,11 @@
 mod commands;
-mod emoji_picker;
 mod extensions;
 mod file_shelf;
 mod image_tools;
 mod logging;
 mod main_window;
 mod notch_tools;
+mod picker;
 mod presenter;
 mod shortcuts;
 mod single_instance;
@@ -120,6 +120,8 @@ fn run(background: bool, shelf: bool, tools: bool, services: bool) -> Result<()>
             commands::emoji_search,
             commands::emoji_recents,
             commands::emoji_copy,
+            commands::clipboard_picker_list,
+            commands::clipboard_picker_copy,
             commands::presenter_state,
             commands::presenter_set,
             commands::notifications_list,
@@ -253,6 +255,7 @@ fn run(background: bool, shelf: bool, tools: bool, services: bool) -> Result<()>
                         installed_at = reinstalled;
                         shortcuts::sync(&watch_settings, &settings);
                     }
+                    shortcuts::sync_shell(&watch_settings).await;
                     if changed {
                         let host =
                             std::sync::Arc::clone(&watch_settings.state::<AppState>().extensions);
@@ -400,6 +403,15 @@ mod tests {
                 "emoji_search",
                 "emoji_recents",
                 "emoji_copy",
+                "settings_all"
+            ]
+        );
+        let clipboard = granted(include_str!("../capabilities/clipboard-picker.json"));
+        assert_eq!(
+            clipboard,
+            [
+                "clipboard_picker_list",
+                "clipboard_picker_copy",
                 "settings_all"
             ]
         );

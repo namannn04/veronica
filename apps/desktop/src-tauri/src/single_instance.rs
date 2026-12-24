@@ -29,6 +29,12 @@ struct Instance {
 
 #[zbus::interface(name = "io.github.namannn04.Veronica.Instance")]
 impl Instance {
+    fn open_shortcut_picker(&self, key: &str, binding: &str) {
+        if let Some(app) = self.app.get() {
+            crate::shortcuts::open_shell_picker(app, key, binding);
+        }
+    }
+
     fn show_services(&self) {
         if let Some(app) = self.app.get() {
             let handle = app.clone();
