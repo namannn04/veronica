@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 
 import { App } from "./App";
+import { ClipboardPicker } from "./components/ClipboardPicker";
 import { EmojiPicker } from "./components/EmojiPicker";
 import { isEmojiPickerSurface, isFrameProbeSurface } from "./lib/surfaces";
 import "@veronica/ui";
@@ -16,6 +17,9 @@ if (!root) {
 }
 
 function surface() {
+  if (new URLSearchParams(window.location.search).get("surface") === "clipboard-picker") {
+    return <ClipboardPicker />;
+  }
   if (isEmojiPickerSurface(window.location.search)) {
     return <EmojiPicker />;
   }

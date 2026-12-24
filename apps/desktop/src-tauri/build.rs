@@ -31,6 +31,8 @@ fn main() {
         "emoji_search",
         "emoji_recents",
         "emoji_copy",
+        "clipboard_picker_list",
+        "clipboard_picker_copy",
         "presenter_state",
         "presenter_set",
         "notifications_list",

@@ -110,7 +110,7 @@ pub(crate) async fn emoji_copy(
 }
 
 fn uses_emoji_target(window_label: &str, insert: bool) -> bool {
-    insert && window_label == crate::emoji_picker::LABEL
+    insert && window_label == crate::picker::EMOJI_LABEL
 }
 
 #[derive(Debug, Clone, serde::Serialize)]
@@ -147,8 +147,8 @@ mod tests {
 
     #[test]
     fn compact_picker_uses_the_shell_target_without_hiding() {
-        assert!(uses_emoji_target(crate::emoji_picker::LABEL, true));
+        assert!(uses_emoji_target(crate::picker::EMOJI_LABEL, true));
         assert!(!uses_emoji_target("main", true));
-        assert!(!uses_emoji_target(crate::emoji_picker::LABEL, false));
+        assert!(!uses_emoji_target(crate::picker::EMOJI_LABEL, false));
     }
 }

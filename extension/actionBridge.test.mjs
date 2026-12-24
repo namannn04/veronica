@@ -18,14 +18,10 @@ function harness() {
         },
     };
     const window = title => ({
-        above: false,
         live: true,
         get_title: () => title,
         get_compositor_private() {
             return this.live;
-        },
-        make_above() {
-            this.above = true;
         },
         focus() {
             display.focus_window = this;
@@ -38,6 +34,9 @@ function harness() {
         BusNameOwnerFlags: { NONE: 0 },
         bus_own_name: () => 1,
         bus_unown_name() {},
+        bus_watch_name: () => 1,
+        bus_unwatch_name() {},
+        BusNameWatcherFlags: { NONE: 0 },
     };
     const GLib = {
         PRIORITY_DEFAULT: 0,
@@ -52,7 +51,13 @@ function harness() {
     const source = readFileSync(new URL('./actionBridge.js', import.meta.url), 'utf8')
         .replace(/^import .*;\n/gm, '')
         .replace(/export (const|class) /g, '$1 ');
-    const Bridge = new Function('Clutter', 'Gio', 'GLib', 'global', `${source}\nreturn ActionBridge;`)({}, Gio, GLib, {
+    const { ActionBridge: Bridge, pickerPosition } = new Function(
+        'Clutter',
+        'Gio',
+        'GLib',
+        'global',
+        `${source}\nreturn { ActionBridge, pickerPosition };`
+    )({}, Gio, GLib, {
         display,
         get_current_time: () => 1,
     });
@@ -65,6 +70,8 @@ function harness() {
     const picker = window('Veronica Emoji Picker');
     target.focus();
     bridge.enable();
+    bridge._typingWindow = target;
+    bridge._emojiWindow = picker;
     picker.focus();
     const invocation = () => ({
         result: null,
@@ -80,12 +87,11 @@ function harness() {
         timers.delete(id);
         fn();
     };
-    return { bridge, target, picker, window, display, timers, tick, invocation, pastes: () => pastes };
+    return { bridge, target, picker, window, display, timers, tick, invocation, pickerPosition, pastes: () => pastes };
 }
 
-test('picker stays above while repeated paste focuses the editor and returns', () => {
+test('repeated paste focuses the editor and returns to the picker', () => {
     const h = harness();
-    assert.equal(h.picker.above, true);
     for (let i = 0; i < 3; i++) {
         const call = h.invocation();
         h.bridge._pasteEmoji(call);
@@ -124,4 +130,13 @@ test('disable cancels pending paste and releases the D-Bus invocation', () => {
     h.bridge.disable();
     assert.equal(h.timers.size, 0);
     assert.match(call.result, /disabled/);
+});
+
+test('picker placement prefers above and fits within the active monitor work area', () => {
+    const { pickerPosition } = harness();
+    const area = { x: -1200, y: 32, width: 1200, height: 800 };
+    const frame = { width: 440, height: 500 };
+    assert.deepEqual(pickerPosition(area, frame, [-990, 700, 100, 30]), [-990, 192]);
+    assert.deepEqual(pickerPosition(area, frame, [-90, 45, 80, 30]), [-440, 83]);
+    assert.deepEqual(pickerPosition(area, frame, null), [-820, 182]);
 });

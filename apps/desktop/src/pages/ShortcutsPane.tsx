@@ -18,17 +18,18 @@ const OVERRIDES_KEY = "shortcutOverrides";
 const DETAILS: Record<string, string> = {
   "veronica/show": "Open, unminimise and focus the app.",
   "veronica/cleanKeys": "Take a compositor grab until you click Done.",
-  "clipboard/open": "Open the notch clipboard, or the app as a fallback.",
+  "clipboard/open": "Open clipboard history. Choosing an entry copies it and closes the picker.",
   "micMute/toggle": "Toggle the default PipeWire microphone system-wide.",
   "color/pick": "Open GNOME's eyedropper and save the swatch.",
-  "emoji/open": "Open the picker. Clicking an emoji copies it.",
+  "emoji/open":
+    "Open the emoji picker. Choose an emoji to copy it or insert it in a focused field.",
 };
 
 const STATES: Record<Exclude<ShortcutState, "active">, { label: string; tone: Tone }> = {
   unbound: { label: "Off", tone: "neutral" },
   invalid: { label: "Invalid", tone: "critical" },
   conflict: { label: "Conflict", tone: "warning" },
-  unavailable: { label: "Taken", tone: "warning" },
+  unavailable: { label: "Unavailable", tone: "warning" },
 };
 
 type Overrides = Record<string, string | null>;
@@ -45,7 +46,7 @@ function describeShortcut(shortcut: PlannedShortcut): string {
     case "invalid":
       return "The saved key is not a valid shortcut. Choose another or reset it.";
     case "unavailable":
-      return `Another app holds ${shortcut.binding}. Choose another key.`;
+      return `${shortcut.binding} could not be registered. On GNOME Wayland, picker shortcuts need the Veronica Shell extension.`;
     case "unbound":
       return shortcut.overridden ? `Turned off. ${detail}` : `No key assigned. ${detail}`;
     default:

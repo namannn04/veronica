@@ -134,7 +134,7 @@ export function EmojiPicker() {
         insert && !result.inserted
           ? {
               tone: "neutral",
-              text: "Copied. Focus your text field, then choose another emoji to insert.",
+              text: "Copied. Open the picker from a text field to insert directly.",
             }
           : null,
       );

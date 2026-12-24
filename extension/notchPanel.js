@@ -883,7 +883,12 @@ export class NotchPanel {
         });
         copy.connect('clicked', () => {
             entryText(row.id, this._cancellable)
-                .then(text => text && this._clipboardWatcher?.write(text))
+                .then(text => {
+                    if (text && this._clipboardWatcher) {
+                        this._clipboardWatcher.write(text);
+                        this._closeMenu?.();
+                    }
+                })
                 .catch(() => {});
         });
         wrap.add_child(copy);
