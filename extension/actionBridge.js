@@ -298,14 +298,16 @@ export class ActionBridge {
             }
             this._placements.delete(title);
             if (window) {
-                const area = global.workspace_manager
-                    .get_active_workspace()
-                    .get_work_area_for_monitor(placement.monitor);
+                const workspace = global.workspace_manager.get_active_workspace();
+                if (!window.located_on_workspace(workspace)) {
+                    window.change_workspace(workspace);
+                }
+                const area = workspace.get_work_area_for_monitor(placement.monitor);
                 const [x, y] = pickerPosition(area, window.get_frame_rect(), placement.bounds);
                 if (placement.bounds || !placement.keepPosition) {
                     window.move_frame(false, x, y);
                 }
-                window.activate(global.get_current_time());
+                window.activate(global.display.get_current_time_roundtrip());
                 if (title === EMOJI_PICKER) {
                     this._emojiWindow = window;
                 }

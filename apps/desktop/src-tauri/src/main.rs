@@ -406,6 +406,15 @@ mod tests {
                 "settings_all"
             ]
         );
+        let clipboard = granted(include_str!("../capabilities/clipboard-picker.json"));
+        assert_eq!(
+            clipboard,
+            [
+                "clipboard_picker_list",
+                "clipboard_picker_copy",
+                "settings_all"
+            ]
+        );
         assert!(granted(include_str!("../capabilities/default.json")).is_empty());
     }
 }
